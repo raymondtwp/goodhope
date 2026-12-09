@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Good Hope News Network — Super Typhoon Mangkhut (16:9 TV Presentation)</title>
+<style>
+  :root {
+    --navy-950: #040d1c;
+    --navy-900: #07162e;
+    --navy-800: #0c2347;
+    --cyan-400: #38bdf8;
+    --cyan-300: #7dd3fc;
+    --amber-400: #fbbf24;
+    --red-600: #dc2626;
+    --slate-100: #f1f5f9;
+    --slate-300: #cbd5e1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #020611;
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Strict 16:9 responsive stage scaled smoothly from 720p to 4K */
+  .stage-16-9 {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(circle at 75% 55%, #0c2b4f 0%, #061224 55%, #030914 100%);
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.9);
+    container-type: inline-size;
+  }
+
+  .bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.06) saturate(1.1);
+  }
+
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(4, 13, 28, 0.76) 0%, rgba(4, 13, 28, 0.36) 46%, rgba(4, 13, 28, 0.16) 100%),
+      linear-gradient(180deg, rgba(4, 12, 26, 0.80) 0%, rgba(4, 12, 26, 0.08) 18%, rgba(4, 12, 26, 0.10) 78%, rgba(4, 12, 26, 0.92) 100%);
+  }
+
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 4.16cqw 4.16cqw;
+    pointer-events: none;
+  }
+
+  /* Top Broadcast Header */
+  .top-bar {
+    position: absolute;
+    top: 2.8%;
+    left: 2.86%;
+    right: 2.86%;
+    height: 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.3cqw;
+    background: rgba(8, 22, 46, 0.84);
+    border: 0.08cqw solid rgba(56, 189, 248, 0.35);
+    border-radius: 0.65cqw;
+    backdrop-filter: blur(14px);
+    z-index: 10;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 0.78cqw;
+  }
+
+  .school-logo {
+    height: 3.1cqw;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 0.1cqw 0.35cqw rgba(0, 0, 0, 0.65));
+  }
+
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42cqw;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9cqw;
+    letter-spacing: 0.12cqw;
+    padding: 0.4cqw 0.9cqw;
+    border-radius: 0.38cqw;
+    border: 0.08cqw solid rgba(254, 202, 202, 0.7);
+    box-shadow: 0 0 1.2cqw rgba(239, 68, 68, 0.75);
+    animation: liveFlash 1.15s infinite ease-in-out;
+  }
+
+  @keyframes liveFlash {
+    0%, 100% {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 0 1.4cqw rgba(239, 68, 68, 0.95), 0 0 0.4cqw rgba(255, 255, 255, 0.45);
+      border-color: rgba(254, 226, 226, 0.95);
+      opacity: 1;
+    }
+    50% {
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      box-shadow: 0 0 0.35cqw rgba(185, 28, 28, 0.35);
+      border-color: rgba(248, 113, 113, 0.35);
+      opacity: 0.72;
+    }
+  }
+
+  .live-dot {
+    width: 0.52cqw;
+    height: 0.52cqw;
+    border-radius: 50%;
+    background: #fff;
+    animation: pulse 1.15s infinite ease-in-out;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.25; transform: scale(0.75); }
+  }
+
+  .network-title {
+    font-size: 1.1cqw;
+    font-weight: 800;
+    letter-spacing: 0.08cqw;
+    color: #fff;
+  }
+
+  .network-sub {
+    font-size: 0.72cqw;
+    font-weight: 600;
+    color: var(--cyan-300);
+    letter-spacing: 0.06cqw;
+  }
+
+  .topic-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5cqw;
+    background: rgba(14, 116, 144, 0.30);
+    border: 0.06cqw solid rgba(56, 189, 248, 0.5);
+    padding: 0.42cqw 1cqw;
+    border-radius: 0.45cqw;
+    font-size: 0.85cqw;
+    font-weight: 700;
+    color: #e0f2fe;
+    letter-spacing: 0.05cqw;
+  }
+
+  .topic-accent {
+    color: var(--amber-400);
+    font-weight: 800;
+  }
+
+  /* Scene Container */
+  .scene-layer {
+    position: absolute;
+    top: 11.2%;
+    bottom: 13.5%;
+    left: 2.86%;
+    right: 2.86%;
+    z-index: 5;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+
+  .scene.active {
+    display: block;
+    opacity: 1;
+  }
+
+  /* Common Card Styles */
+  .glass-card {
+    background: rgba(8, 22, 46, 0.84);
+    border: 0.06cqw solid rgba(56, 189, 248, 0.42);
+    border-radius: 0.7cqw;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0.8cqw 2cqw rgba(0, 0, 0, 0.5);
+  }
+
+  .eyebrow {
+    font-size: 0.68cqw;
+    font-weight: 800;
+    letter-spacing: 0.08cqw;
+    color: var(--cyan-300);
+    text-transform: uppercase;
+    margin-bottom: 0.3cqw;
+  }
+
+  .eyebrow.amber { color: var(--amber-400); }
+  .eyebrow.red { color: #fca5a5; }
+
+  /* Newspaper Soft-Copy Card */
+  .article-card {
+    background: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-radius: 0.72cqw;
+    overflow: hidden;
+    box-shadow: 0 1cqw 2.4cqw rgba(0, 0, 0, 0.65);
+    border: 0.08cqw solid rgba(255, 255, 255, 0.85);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .article-masthead {
+    background: #0b2545;
+    color: #fff;
+    padding: 0.62cqw 1.05cqw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0.16cqw solid #f59e0b;
+    flex-shrink: 0;
+  }
+
+  .masthead-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.02cqw;
+    font-weight: 700;
+  }
+
+  .masthead-meta {
+    font-size: 0.65cqw;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(255, 255, 255, 0.14);
+    padding: 0.22cqw 0.56cqw;
+    border-radius: 0.28cqw;
+  }
+
+  /* Fixed Top Section: Headline + Real Damage Photo (always visible without scrolling) */
+  .article-fixed-top {
+    padding: 0.72cqw 1.05cqw 0.62cqw;
+    border-bottom: 0.08cqw solid #e2e8f0;
+    flex-shrink: 0;
+    background: #ffffff;
+  }
+
+  .article-kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25cqw;
+  }
+
+  .article-kicker {
+    font-size: 0.62cqw;
+    font-weight: 800;
+    letter-spacing: 0.07cqw;
+    text-transform: uppercase;
+    color: #b91c1c;
+  }
+
+  .scroll-hint {
+    font-size: 0.58cqw;
+    font-weight: 700;
+    color: #0369a1;
+    background: #e0f2fe;
+    padding: 0.14cqw 0.48cqw;
+    border-radius: 999px;
+  }
+
+  .article-headline {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.04cqw;
+    line-height: 1.22;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.5cqw;
+  }
+
+  .news-photo-wrap {
+    position: relative;
+    width: 100%;
+    height: 10.6cqw;
+    border-radius: 0.45cqw;
+    overflow: hidden;
+    background: #0f172a;
+    border: 0.06cqw solid #cbd5e1;
+  }
+
+  .news-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .news-photo-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(2, 6, 23, 0.88) 45%, rgba(2, 6, 23, 0.96) 100%);
+    color: #f8fafc;
+    font-size: 0.58cqw;
+    line-height: 1.3;
+    padding: 0.9cqw 0.65cqw 0.38cqw;
+    font-weight: 500;
+  }
+
+  .news-photo-caption strong {
+    color: #fbbf24;
+  }
+
+  /* Scrollable Full Article Body */
+  .article-scroll-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.72cqw 1.05cqw 0.9cqw;
+    background: #f8fafc;
+    scrollbar-width: thin;
+    scrollbar-color: #0284c7 #e2e8f0;
+  }
+
+  .article-scroll-body::-webkit-scrollbar {
+    width: 0.36cqw;
+  }
+
+  .article-scroll-body::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 999px;
+  }
+
+  .article-scroll-body::-webkit-scrollbar-thumb {
+    background: #0284c7;
+    border-radius: 999px;
+  }
+
+  .article-scroll-body::-webkit-scrollbar-thumb:hover {
+    background: #0369a1;
+  }
+
+  .article-byline {
+    font-size: 0.62cqw;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 0.45cqw;
+    padding-bottom: 0.38cqw;
+    border-bottom: 0.06cqw solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .article-para {
+    font-size: 0.72cqw;
+    line-height: 1.54;
+    color: #1e293b;
+    margin-bottom: 0.55cqw;
+  }
+
+  .article-subhead {
+    font-size: 0.72cqw;
+    font-weight: 800;
+    color: #0b2545;
+    margin: 0.62cqw 0 0.28cqw;
+    text-transform: uppercase;
+    letter-spacing: 0.04cqw;
+  }
+
+  .article-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4cqw;
+    background: #ffffff;
+    padding: 0.55cqw 0.7cqw;
+    border-radius: 0.42cqw;
+    border: 0.06cqw solid #e2e8f0;
+    border-left: 0.22cqw solid #0284c7;
+    margin-top: 0.55cqw;
+  }
+
+  .highlight-item {
+    font-size: 0.65cqw;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.35;
+  }
+
+  .highlight-item strong { color: #0369a1; }
+
+  /* SCENE 1: Overview (Left column fills 100% height; center open for anchor) */
+  .s1-left {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 35.5%;
+  }
+
+  .s1-right {
+    position: absolute;
+    top: 0;
+    bottom: 6.8cqw;
+    right: 0;
+    width: 32%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.52cqw;
+  }
+
+  .hud-header {
+    padding: 0.88cqw 1.1cqw;
+    border-color: rgba(251, 191, 36, 0.55);
+  }
+
+  .hud-title {
+    font-size: 1.62cqw;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+  }
+
+  .hud-sub {
+    font-size: 0.78cqw;
+    color: #bae6fd;
+    margin-top: 0.3cqw;
+  }
+
+  .stats-grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.68cqw;
+  }
+
+  .stat-box {
+    padding: 0.78cqw 0.88cqw;
+  }
+
+  .stat-box.alert {
+    border-color: rgba(248, 113, 113, 0.65);
+    background: rgba(45, 14, 24, 0.84);
+  }
+
+  .stat-num {
+    font-size: 1.45cqw;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 0.2cqw;
+  }
+
+  .stat-desc {
+    font-size: 0.68cqw;
+    color: var(--slate-300);
+    line-height: 1.32;
+  }
+
+  .takeaway-box {
+    background: linear-gradient(135deg, rgba(14, 116, 144, 0.88), rgba(8, 47, 73, 0.92));
+    border: 0.06cqw solid rgba(103, 232, 249, 0.55);
+    border-radius: 0.65cqw;
+    padding: 0.85cqw 1.05cqw;
+  }
+
+  .takeaway-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28cqw;
+    font-size: 0.76cqw;
+    font-weight: 600;
+    line-height: 1.36;
+  }
+
+  /* SCENE 2: Soft-Copy Article Spotlight (Narrower article column + clear bottom space above tools bar) */
+  .s2-layout {
+    display: grid;
+    grid-template-columns: 0.98fr 1fr;
+    gap: 1.4cqw;
+    height: calc(100% - 4.9cqw);
+    align-items: stretch;
+  }
+
+  .s2-article .article-masthead { padding: 0.68cqw 1.1cqw; }
+  .s2-article .masthead-name { font-size: 1.12cqw; }
+  .s2-article .masthead-meta { font-size: 0.7cqw; }
+  .s2-article .article-fixed-top { padding: 0.72cqw 1.1cqw 0.62cqw; }
+  .s2-article .article-headline { font-size: 1.18cqw; margin-bottom: 0.52cqw; }
+  .s2-article .news-photo-wrap { height: 9.8cqw; }
+  .s2-article .article-scroll-body { padding: 0.72cqw 1.1cqw; }
+  .s2-article .article-para { font-size: 0.76cqw; }
+  .s2-article .highlight-item { font-size: 0.7cqw; }
+
+  .s2-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.9cqw;
+  }
+
+  .info-panel {
+    padding: 1.1cqw 1.3cqw;
+  }
+
+  .info-panel h2 {
+    font-size: 1.35cqw;
+    margin-bottom: 0.5cqw;
+    color: #fff;
+  }
+
+  .info-panel p, .info-panel li {
+    font-size: 0.9cqw;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+
+  .info-panel ul {
+    padding-left: 1.1cqw;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4cqw;
+  }
+
+  /* SCENE 3: Summary & Facts */
+  .s3-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1cqw;
+    height: calc(100% - 4.9cqw);
+    justify-content: center;
+  }
+
+  .s3-banner {
+    padding: 1.1cqw 1.5cqw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-color: rgba(251, 191, 36, 0.55);
+  }
+
+  .s3-banner h2 { font-size: 1.8cqw; font-weight: 900; }
+  .s3-banner p { font-size: 0.92cqw; color: #bae6fd; margin-top: 0.25cqw; }
+
+  .s3-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1cqw;
+  }
+
+  .s3-card {
+    padding: 1.15cqw;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45cqw;
+  }
+
+  .s3-card .stat-num { font-size: 2.1cqw; }
+  .s3-card .stat-desc { font-size: 0.85cqw; line-height: 1.45; }
+
+  /* SCENE 4: Stance & Significance */
+  .s4-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 1.3cqw;
+    height: calc(100% - 4.9cqw);
+    align-items: stretch;
+  }
+
+  .s4-stance {
+    padding: 1.5cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.8cqw;
+    border-color: rgba(251, 191, 36, 0.55);
+  }
+
+  .s4-stance h2 { font-size: 1.65cqw; line-height: 1.2; }
+  .s4-stance p { font-size: 0.96cqw; line-height: 1.55; color: #e2e8f0; }
+
+  .s4-sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9cqw;
+  }
+
+  .sig-box {
+    padding: 1.15cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35cqw;
+  }
+
+  .sig-box h3 { font-size: 1.15cqw; color: #7dd3fc; }
+  .sig-box p { font-size: 0.86cqw; line-height: 1.45; color: #e2e8f0; }
+
+  /* SCENE 5: Comments & Suggestions */
+  .s5-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.3cqw;
+    height: calc(100% - 4.9cqw);
+    align-items: center;
+  }
+
+  .s5-col {
+    padding: 1.4cqw 1.5cqw;
+    height: 86%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.85cqw;
+  }
+
+  .s5-col h2 { font-size: 1.55cqw; }
+
+  .bullet-card {
+    background: rgba(15, 36, 68, 0.78);
+    border-left: 0.24cqw solid var(--cyan-400);
+    padding: 0.75cqw 0.95cqw;
+    border-radius: 0.4cqw;
+    font-size: 0.88cqw;
+    line-height: 1.45;
+  }
+
+  .bullet-card.amber { border-left-color: var(--amber-400); }
+
+  /* SCENE 6: Conclusion */
+  .s6-layout {
+    height: calc(100% - 4.9cqw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .s6-box {
+    width: 78%;
+    padding: 2.2cqw 2.8cqw;
+    text-align: center;
+    border-color: rgba(251, 191, 36, 0.65);
+    background: linear-gradient(135deg, rgba(8, 22, 46, 0.90), rgba(14, 116, 144, 0.82));
+  }
+
+  .s6-box h2 {
+    font-size: 2.35cqw;
+    font-weight: 900;
+    line-height: 1.22;
+    margin: 0.5cqw 0 0.8cqw;
+  }
+
+  .s6-box p {
+    font-size: 1.08cqw;
+    line-height: 1.55;
+    color: #e0f2fe;
+    max-width: 85%;
+    margin: 0 auto 1.2cqw;
+  }
+
+  .s6-pills {
+    display: flex;
+    justify-content: center;
+    gap: 0.9cqw;
+  }
+
+  .s6-pill {
+    background: rgba(255, 255, 255, 0.14);
+    border: 0.06cqw solid rgba(255, 255, 255, 0.35);
+    padding: 0.5cqw 1.1cqw;
+    border-radius: 999px;
+    font-size: 0.88cqw;
+    font-weight: 700;
+    color: #fde68a;
+  }
+
+  /* Bottom Lower Third & Animated Ticker */
+  .lower-third {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 12.2%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    z-index: 10;
+  }
+
+  .breaking-bar {
+    margin: 0 2.86% 0.55cqw;
+    height: 3.2cqw;
+    display: flex;
+    align-items: stretch;
+    border-radius: 0.52cqw;
+    overflow: hidden;
+    box-shadow: 0 0.6cqw 1.8cqw rgba(0, 0, 0, 0.7);
+    border: 0.05cqw solid rgba(255, 255, 255, 0.25);
+  }
+
+  .breaking-tag {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #fff;
+    font-size: 0.94cqw;
+    font-weight: 900;
+    letter-spacing: 0.08cqw;
+    padding: 0 1.4cqw;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .breaking-content {
+    flex: 1;
+    background: rgba(248, 250, 252, 0.97);
+    color: #0f172a;
+    padding: 0.42cqw 1.15cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .breaking-headline {
+    font-size: 1.02cqw;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .breaking-sub {
+    font-size: 0.68cqw;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 0.12cqw;
+  }
+
+  .ticker-wrap {
+    height: 1.95cqw;
+    background: #061830;
+    border-top: 0.08cqw solid #f59e0b;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .ticker-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5cqw;
+    padding-left: 2.86%;
+    font-size: 0.74cqw;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.04cqw;
+    width: max-content;
+    animation: scrollTicker 38s linear infinite;
+  }
+
+  .ticker-track span strong {
+    color: var(--amber-400);
+    font-weight: 800;
+  }
+
+  @keyframes scrollTicker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Bottom-Right Speaker Toggle Button inside right end of Breaking Bar */
+  .bgm-btn {
+    align-self: center;
+    margin-right: 0.75cqw;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4cqw;
+    background: #0b2545;
+    border: 0.08cqw solid #38bdf8;
+    color: #f8fafc;
+    padding: 0.42cqw 0.85cqw;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 0.2cqw 0.6cqw rgba(15, 23, 42, 0.28);
+    transition: all 0.2s ease;
+    font-size: 0.72cqw;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .bgm-btn:hover {
+    background: #0284c7;
+    color: #ffffff;
+  }
+
+  .bgm-btn.playing {
+    background: linear-gradient(135deg, #0369a1, #0e7490);
+    border-color: #f59e0b;
+    color: #fef3c7;
+    box-shadow: 0 0 0.8cqw rgba(245, 158, 11, 0.45);
+  }
+
+  .bgm-btn svg {
+    width: 1.05cqw;
+    height: 1.05cqw;
+    flex-shrink: 0;
+  }
+
+  .breaking-bar-right {
+    background: rgba(248, 250, 252, 0.97);
+    display: flex;
+    align-items: center;
+    padding-left: 0.5cqw;
+  }
+
+  /* Bottom-Right Broadcast Channel Bug: GOOD HOPE SCHOOL NEWS */
+  .ghs-news-bug {
+    position: absolute;
+    right: 2.86%;
+    bottom: 13.6%;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    filter: drop-shadow(0 0.45cqw 1.1cqw rgba(0, 0, 0, 0.72));
+  }
+
+  .ghs-bug-crest {
+    position: relative;
+    z-index: 3;
+    height: 5.8cqw;
+    width: auto;
+    object-fit: contain;
+    margin-right: -1.1cqw;
+    filter: drop-shadow(0 0.15cqw 0.4cqw rgba(0, 0, 0, 0.65));
+  }
+
+  .ghs-bug-ribbons {
+    display: flex;
+    flex-direction: column;
+    transform: skewX(-12deg);
+    border-radius: 0.35cqw;
+    overflow: hidden;
+    border: 0.08cqw solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 0.08cqw 0.25cqw rgba(255, 255, 255, 0.4);
+  }
+
+  .ghs-ribbon-top {
+    background: linear-gradient(180deg, #3b6ca8 0%, #163a70 52%, #0c234a 100%);
+    padding: 0.3cqw 1.1cqw 0.26cqw 1.55cqw;
+    border-bottom: 0.08cqw solid rgba(186, 230, 253, 0.65);
+    position: relative;
+  }
+
+  .ghs-ribbon-top::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25%;
+    width: 45%;
+    height: 0.12cqw;
+    background: linear-gradient(90deg, transparent, #bae6fd, #ffffff, #bae6fd, transparent);
+    opacity: 0.85;
+  }
+
+  .ghs-ribbon-top span {
+    display: block;
+    transform: skewX(12deg);
+    font-size: 0.88cqw;
+    font-weight: 800;
+    letter-spacing: 0.05cqw;
+    color: #ffffff;
+    text-shadow: 0 0.08cqw 0.22cqw rgba(0, 0, 0, 0.75);
+    white-space: nowrap;
+  }
+
+  .ghs-ribbon-bottom {
+    background: linear-gradient(180deg, #ef4444 0%, #b91c1c 48%, #7f1d1d 100%);
+    padding: 0.14cqw 1.15cqw 0.22cqw 1.55cqw;
+  }
+
+  .ghs-ribbon-bottom span {
+    display: block;
+    transform: skewX(12deg);
+    font-size: 2.35cqw;
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: 0.08cqw;
+    background: linear-gradient(180deg, #fffbeb 0%, #fde047 38%, #eab308 72%, #b45309 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0.12cqw 0.18cqw rgba(69, 10, 10, 0.85));
+    white-space: nowrap;
+  }
+
+  /* Subtle Presenter Controls (Fits cleanly in center gap; auto-hideable with H key) */
+  .controls-dock {
+    position: absolute;
+    bottom: 13.4%;
+    left: 51.7%;
+    transform: translateX(-50%);
+    max-width: 28.5%;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25cqw;
+    background: rgba(6, 18, 38, 0.90);
+    border: 0.06cqw solid rgba(56, 189, 248, 0.45);
+    padding: 0.34cqw 0.48cqw;
+    border-radius: 0.65cqw;
+    backdrop-filter: blur(12px);
+    transition: opacity 0.25s ease;
+  }
+
+  .controls-dock.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ctrl-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 0.66cqw;
+    font-weight: 700;
+    padding: 0.28cqw 0.62cqw;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .ctrl-btn:hover {
+    background: rgba(56, 189, 248, 0.2);
+    color: #fff;
+  }
+
+  .ctrl-btn.active {
+    background: #0284c7;
+    color: #fff;
+  }
+
+  .ctrl-sep {
+    width: 0.06cqw;
+    height: 1cqw;
+    background: rgba(148, 163, 184, 0.35);
+  }
+
+  /* Optional Timer & Teleprompter Overlays */
+  .timer-badge {
+    position: absolute;
+    top: 10.2%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    background: rgba(6, 18, 38, 0.92);
+    border: 0.08cqw solid #38bdf8;
+    border-radius: 999px;
+    padding: 0.32cqw 1cqw;
+    font-size: 0.92cqw;
+    font-weight: 800;
+    display: none;
+    align-items: center;
+    gap: 0.5cqw;
+  }
+
+  .timer-badge.visible { display: flex; }
+  .timer-badge.target-zone { border-color: #22c55e; color: #86efac; }
+  .timer-badge.over-zone { border-color: #ef4444; color: #fca5a5; }
+
+  .prompter-overlay {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46%;
+    max-height: 66%;
+    overflow-y: auto;
+    z-index: 28;
+    background: rgba(4, 13, 28, 0.94);
+    border: 0.09cqw solid #fbbf24;
+    border-radius: 0.8cqw;
+    padding: 1.2cqw 1.4cqw;
+    display: none;
+    box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, 0.85);
+  }
+
+  .prompter-overlay.visible { display: block; }
+  .prompter-overlay h3 { font-size: 0.95cqw; color: #fbbf24; margin-bottom: 0.5cqw; }
+  .prompter-overlay p { font-size: 0.82cqw; line-height: 1.55; margin-bottom: 0.55cqw; color: #f8fafc; }
+  .prompter-tag { color: #7dd3fc; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="stage-16-9" id="stage">
+    <img class="bg-image" src="./assets/mangkhut_bg.jpg" alt="Super Typhoon Mangkhut TV Studio Backdrop" onerror="this.style.display='none'" />
+    <div class="bg-vignette"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-left">
+        <div class="live-pill"><span class="live-dot"></span>LIVE</div>
+        <img class="school-logo" src="./assets/good_hope_logo.png" alt="Good Hope Primary School Logo" />
+        <div>
+          <div class="network-title">GOOD HOPE NEWS NETWORK</div>
+          <div class="network-sub">GENERAL STUDIES • NEWS REVIEW PRESENTATION</div>
+        </div>
+      </div>
+      <div class="topic-badge">
+        <span>TOPIC:</span>
+        <span class="topic-accent">NATURAL DISASTERS — TYPHOONS</span>
+      </div>
+    </header>
+
+    <!-- Practice Timer (Press T) -->
+    <div class="timer-badge" id="timerBadge">
+      <span>⏱</span>
+      <span id="timerText">00:00</span>
+      <span style="font-size:0.65cqw; opacity:0.8;">(Target: 0:40 – 1:00)</span>
+    </div>
+
+    <!-- Practice Teleprompter (Press P) -->
+    <div class="prompter-overlay" id="prompterBox">
+      <h3>Practice Script (~50–55s, 122 words — Press P to hide before filming!)</h3>
+      <p><span class="prompter-tag">[Intro — point to article]</span> Good morning, everyone. Today, I am reporting on this article from the South China Morning Post. The headline is “Hong Kong faces days of uncertainty as it struggles to recover from monster storm Typhoon Mangkhut,” published on 18 September 2018.</p>
+      <p><span class="prompter-tag">[Summary]</span> On 16 September 2018, Super Typhoon Mangkhut hit Hong Kong. Our weather office raised Signal Number 10 for 10 hours. Strong winds broke windows, knocked down 50,000 trees, flooded coasts, and injured over 450 people.</p>
+      <p><span class="prompter-tag">[Stance &amp; Significance]</span> The article has an objective, concerned stance. It reminds families, classmates, and the world to take extreme storms seriously.</p>
+      <p><span class="prompter-tag">[Comments &amp; Conclusion]</span> The storm disrupted commuters’ daily lives. I suggest families prepare early and Hong Kong builds stronger flood defences. Nature is powerful, so early preparation keeps everyone safe. Thank you!</p>
+    </div>
+
+    <!-- Scenes -->
+    <main class="scene-layer">
+      <!-- Scene 1: Studio Overview (Anchor stands in center; full-height scrollable SCMP left column) -->
+      <section class="scene active" data-scene="1">
+        <div class="s1-left">
+          <div class="article-card">
+            <div class="article-masthead">
+              <div class="masthead-name">South China Morning Post</div>
+              <div class="masthead-meta">18 September 2018</div>
+            </div>
+
+            <!-- Fixed non-scrolling section: Headline + Real Hong Kong Damage Photo -->
+            <div class="article-fixed-top">
+              <div class="article-kicker-row">
+                <div class="article-kicker">Featured News Article • Soft Copy</div>
+                <div class="scroll-hint">↕ Scroll below to read full report</div>
+              </div>
+              <div class="article-headline">Hong Kong faces days of uncertainty as it struggles to recover from monster storm Typhoon Mangkhut</div>
+              <div class="news-photo-wrap">
+                <img src="./assets/mangkhut_damage_trees.jpg" alt="Fallen trees on Yee Wo Street in Causeway Bay after Typhoon Mangkhut" />
+                <div class="news-photo-caption">
+                  <strong>AFTER THE STORM (HK, Sep 2018):</strong> Giant uprooted trees and smashed street railings blocked Yee Wo Street in Causeway Bay. (Photo: Wikimedia Commons / CC0)
+                </div>
+              </div>
+            </div>
+
+            <!-- Scrollable Article Report Content -->
+            <div class="article-scroll-body">
+              <div class="article-byline">
+                <span>Comprehensive Report Summary (SCMP &amp; HK Records)</span>
+                <span>Hong Kong News</span>
+              </div>
+
+              <p class="article-para">
+                <strong>HONG KONG —</strong> Hong Kong faced days of widespread disruption and uncertainty after Super Typhoon Mangkhut—the strongest storm to strike the city in decades—battered the territory on Sunday, 16 September 2018.
+              </p>
+              <p class="article-para">
+                The Hong Kong Observatory hoisted the maximum <strong>Hurricane Signal No. 10</strong> at 9:40 a.m. and kept it in force for <strong>10 consecutive hours</strong>, making it one of the longest top-tier typhoon warnings since World War II. Maximum gusts exceeded 230 km/h across parts of the territory, swaying skyscrapers and shattering hundreds of glass windows and curtain walls in commercial buildings and apartments.
+              </p>
+
+              <div class="article-subhead">Flooding, Fallen Trees &amp; Transport Paralysis</div>
+              <p class="article-para">
+                Record-breaking storm surges flooded low-lying coastal neighbourhoods including Heng Fa Chuen, Lei Yue Mun, Tseung Kwan O, and Tai O, sending seawater rushing into lobbies, underground car parks, and ground-floor homes.
+              </p>
+              <p class="article-para">
+                Across the city, violent winds uprooted or snapped more than <strong>50,000 trees</strong>, blocking over 1,000 sections of main roads and highways. Overhead power lines on outdoor sections of the MTR rail network were damaged, bus services were largely suspended, and around 900 flights were cancelled at Hong Kong International Airport.
+              </p>
+
+              <div class="article-subhead">Injuries, Cleanup &amp; Commuter Chaos</div>
+              <p class="article-para">
+                While Hong Kong avoided direct fatalities during the storm, Hospital Authority figures recorded more than <strong>450 people injured</strong>, mostly from flying debris and broken glass. Tens of thousands of households also suffered temporary power or water outages.
+              </p>
+              <p class="article-para">
+                On Monday and Tuesday, schools remained suspended while emergency teams, firefighters, and community volunteers worked round the clock to saw through fallen trunks and clear blocked streets. However, because no citywide work stoppage was declared, millions of commuters faced severe overcrowding and long queues at train stations and bus stops as Hong Kong struggled to return to normal.
+              </p>
+
+              <div class="article-highlights">
+                <div class="highlight-item"><strong>Source:</strong> South China Morning Post</div>
+                <div class="highlight-item"><strong>Published:</strong> 18 September 2018</div>
+                <div class="highlight-item"><strong>Stance:</strong> Objective &amp; concerned on safety</div>
+                <div class="highlight-item"><strong>Topic:</strong> Natural Disasters — Typhoons</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s1-right">
+          <div class="glass-card hud-header">
+            <div class="eyebrow amber">Weather Archive • 16 Sep 2018</div>
+            <div class="hud-title">SUPER TYPHOON MANGKHUT</div>
+            <div class="hud-sub">One of the strongest storms to hit Hong Kong in decades</div>
+          </div>
+
+          <div class="stats-grid-2x2">
+            <div class="glass-card stat-box alert">
+              <div class="eyebrow red">Warning Signal</div>
+              <div class="stat-num">No. 10</div>
+              <div class="stat-desc">Hoisted for 10 hours across Hong Kong</div>
+            </div>
+            <div class="glass-card stat-box">
+              <div class="eyebrow">Extreme Winds</div>
+              <div class="stat-num">230+ km/h</div>
+              <div class="stat-desc">Fierce gusts shattered building windows</div>
+            </div>
+            <div class="glass-card stat-box">
+              <div class="eyebrow">Citywide Damage</div>
+              <div class="stat-num">50,000+</div>
+              <div class="stat-desc">Fallen trees blocked roads &amp; rail lines</div>
+            </div>
+            <div class="glass-card stat-box alert">
+              <div class="eyebrow red">Coastal Surge</div>
+              <div class="stat-num">450+ Injured</div>
+              <div class="stat-desc">Flooding in Heng Fa Chuen &amp; Lei Yue Mun</div>
+            </div>
+          </div>
+
+          <div class="takeaway-box">
+            <div class="eyebrow amber">Significance &amp; Safety Suggestions</div>
+            <div class="takeaway-list">
+              <div>• Reminds families &amp; the world as storms grow stronger</div>
+              <div>• Stay indoors, prepare early &amp; clear street drains</div>
+              <div>• Build stronger coastal flood defences to save lives</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 2: Introduction & Soft-Copy News Article -->
+      <section class="scene" data-scene="2">
+        <div class="s2-layout">
+          <div class="article-card s2-article">
+            <div class="article-masthead">
+              <div class="masthead-name">South China Morning Post</div>
+              <div class="masthead-meta">Published: 18 September 2018</div>
+            </div>
+            <div class="article-fixed-top">
+              <div class="article-kicker-row">
+                <div class="article-kicker">Soft Copy News Article • Hong Kong News</div>
+                <div class="scroll-hint">↕ Scroll below to read full report</div>
+              </div>
+              <div class="article-headline">Hong Kong faces days of uncertainty as it struggles to recover from monster storm Typhoon Mangkhut</div>
+              <div class="news-photo-wrap">
+                <img src="./assets/mangkhut_damage_trees.jpg" alt="Fallen trees on Yee Wo Street in Causeway Bay after Typhoon Mangkhut" />
+                <div class="news-photo-caption">
+                  <strong>AFTER THE STORM (HK, Sep 2018):</strong> Giant uprooted trees and smashed street railings blocked Yee Wo Street in Causeway Bay. (Photo: Wikimedia Commons / CC0)
+                </div>
+              </div>
+            </div>
+            <div class="article-scroll-body">
+              <div class="article-byline">
+                <span>Comprehensive Report Summary (SCMP &amp; HK Records)</span>
+                <span>Hong Kong News</span>
+              </div>
+              <p class="article-para">
+                <strong>HONG KONG —</strong> Hong Kong faced days of widespread disruption and uncertainty after Super Typhoon Mangkhut—the strongest storm to strike the city in decades—battered the territory on Sunday, 16 September 2018.
+              </p>
+              <p class="article-para">
+                The Hong Kong Observatory hoisted the maximum <strong>Hurricane Signal No. 10</strong> for 10 consecutive hours. Fierce gusts exceeding 230 km/h shattered building windows and uprooted more than 50,000 trees across the city, blocking over 1,000 road sections and halting buses, trains, and roughly 900 flights.
+              </p>
+              <p class="article-para">
+                Powerful storm surges caused severe coastal flooding in Heng Fa Chuen, Lei Yue Mun, Tseung Kwan O, and Tai O, while over 450 people were injured. Emergency crews and volunteers worked tirelessly to clear debris, sparking citywide discussion on disaster preparedness and post-typhoon commuting safety.
+              </p>
+              <div class="article-highlights">
+                <div class="highlight-item"><strong>Source:</strong> South China Morning Post (SCMP)</div>
+                <div class="highlight-item"><strong>Publication Date:</strong> 18 September 2018</div>
+                <div class="highlight-item"><strong>Topic:</strong> Natural Disasters — Typhoons</div>
+                <div class="highlight-item"><strong>Language:</strong> English News Article</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s2-side">
+            <div class="glass-card info-panel">
+              <div class="eyebrow amber">Part 1: Introduction</div>
+              <h2>Showing the News Article</h2>
+              <ul>
+                <li><strong>Headline:</strong> Hong Kong faces days of uncertainty as it struggles to recover from monster storm Typhoon Mangkhut</li>
+                <li><strong>Source:</strong> South China Morning Post</li>
+                <li><strong>Date:</strong> 18 September 2018</li>
+              </ul>
+            </div>
+            <div class="glass-card info-panel">
+              <div class="eyebrow">Background Information</div>
+              <p>The <strong>Hong Kong Observatory</strong> is Hong Kong’s official weather office. It issues Typhoon Signals (No. 1, 3, 8, 9, and 10) to warn citizens and keep everyone safe.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 3: Article Summary & Facts -->
+      <section class="scene" data-scene="3">
+        <div class="s3-layout">
+          <div class="glass-card s3-banner">
+            <div>
+              <div class="eyebrow amber">Part 2: Body — News Summary</div>
+              <h2>What Happened During Typhoon Mangkhut?</h2>
+              <p>16 September 2018 • Accurate &amp; concise facts from the news report</p>
+            </div>
+            <div class="topic-badge">EVENT TIMELINE: SEP 16–18, 2018</div>
+          </div>
+
+          <div class="s3-grid">
+            <div class="glass-card s3-card stat-box alert">
+              <div class="eyebrow red">1. Highest Warning</div>
+              <div class="stat-num">Signal No. 10</div>
+              <div class="stat-desc">The Observatory hoisted Signal No. 10 for 10 hours — one of the longest in Hong Kong history.</div>
+            </div>
+            <div class="glass-card s3-card">
+              <div class="eyebrow">2. Fierce Winds</div>
+              <div class="stat-num">230+ km/h</div>
+              <div class="stat-desc">Strong gusts broke office and home windows and knocked down more than 50,000 trees.</div>
+            </div>
+            <div class="glass-card s3-card">
+              <div class="eyebrow">3. Storm Surges</div>
+              <div class="stat-num">Coastal Floods</div>
+              <div class="stat-desc">High sea waves flooded waterfront areas such as Heng Fa Chuen, Lei Yue Mun, and Tai O.</div>
+            </div>
+            <div class="glass-card s3-card stat-box alert">
+              <div class="eyebrow red">4. Recovery Chaos</div>
+              <div class="stat-num">450+ Injured</div>
+              <div class="stat-desc">Fallen trees stopped buses and trains, cancelled flights, and delayed city recovery for days.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 4: Stance & Significance -->
+      <section class="scene" data-scene="4">
+        <div class="s4-layout">
+          <div class="glass-card s4-stance">
+            <div class="eyebrow amber">Article Stance</div>
+            <h2>Objective &amp; Concerned About Preparedness</h2>
+            <p>The article reports the storm’s damage accurately without taking political sides, while highlighting serious concern about commuter safety and how slowly the city recovered after the typhoon passed.</p>
+          </div>
+
+          <div class="s4-sig-grid">
+            <div class="glass-card sig-box">
+              <div class="eyebrow">To Our Families</div>
+              <h3>Home Safety First</h3>
+              <p>Reminds families to stock food, tape windows, and stay safely indoors during typhoons.</p>
+            </div>
+            <div class="glass-card sig-box">
+              <div class="eyebrow">To Classmates</div>
+              <h3>School &amp; Commute</h3>
+              <p>Shows how fallen trees and damaged roads can pause school buses and affect daily classes.</p>
+            </div>
+            <div class="glass-card sig-box">
+              <div class="eyebrow">To Hong Kong Society</div>
+              <h3>City Resilience</h3>
+              <p>Encouraged Hong Kong to create clear post-typhoon “Extreme Conditions” rules for workers.</p>
+            </div>
+            <div class="glass-card sig-box">
+              <div class="eyebrow">To The World</div>
+              <h3>Climate Awareness</h3>
+              <p>Warns the world that climate change can bring stronger storms to coastal cities everywhere.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 5: Comments & Suggestions -->
+      <section class="scene" data-scene="5">
+        <div class="s5-layout">
+          <div class="glass-card s5-col">
+            <div class="eyebrow">My Comments • Stakeholders Impact</div>
+            <h2>How Mangkhut Affected People</h2>
+            <div class="bullet-card"><strong>Residents &amp; Families:</strong> Faced broken glass, flooded homes, and power cuts.</div>
+            <div class="bullet-card"><strong>Workers &amp; Commuters:</strong> Struggled with blocked roads and crowded train stations the next morning.</div>
+            <div class="bullet-card"><strong>Emergency &amp; Cleanup Teams:</strong> Firefighters and workers worked tirelessly to rescue people and clear trees.</div>
+          </div>
+
+          <div class="glass-card s5-col" style="border-color: rgba(251, 191, 36, 0.55);">
+            <div class="eyebrow amber">My Suggestions • Action Plan</div>
+            <h2>How We Can Prepare Better</h2>
+            <div class="bullet-card amber"><strong>1. Prepare Early:</strong> Follow Hong Kong Observatory alerts and prepare emergency kits at home.</div>
+            <div class="bullet-card amber"><strong>2. Protect Our City:</strong> Clear street drains, trim weak trees, and build stronger coastal seawalls.</div>
+            <div class="bullet-card amber"><strong>3. Clear Recovery Plans:</strong> Give workers and students safe extra time before travelling after big storms.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 6: Conclusion -->
+      <section class="scene" data-scene="6">
+        <div class="s6-layout">
+          <div class="glass-card s6-box">
+            <div class="eyebrow amber">Part 3: Conclusion • Final Thought</div>
+            <h2>Nature Is Powerful — Early Preparation Saves Lives</h2>
+            <p>Super Typhoon Mangkhut taught Hong Kong a lasting lesson: we cannot stop typhoons, but smart planning, teamwork, and listening to weather warnings keep our families and city safe.</p>
+            <div class="s6-pills">
+              <div class="s6-pill">Be Prepared</div>
+              <div class="s6-pill">Stay Alert</div>
+              <div class="s6-pill">Protect Our City</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Presenter Controls Dock -->
+    <div class="controls-dock" id="controlsDock">
+      <button class="ctrl-btn active" data-target="1">1 Overview</button>
+      <button class="ctrl-btn" data-target="2">2 Article</button>
+      <button class="ctrl-btn" data-target="3">3 Summary</button>
+      <button class="ctrl-btn" data-target="4">4 Stance &amp; Why</button>
+      <button class="ctrl-btn" data-target="5">5 Suggestions</button>
+      <button class="ctrl-btn" data-target="6">6 Conclusion</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn" id="btnTimer" title="Shortcut: T">⏱ Timer (T)</button>
+      <button class="ctrl-btn" id="btnPrompter" title="Shortcut: P">📝 Script (P)</button>
+      <button class="ctrl-btn" id="btnHide" title="Shortcut: H">👁 Hide Bar (H)</button>
+      <button class="ctrl-btn" id="btnFullscreen" title="Shortcut: F">⛶ Fullscreen (F)</button>
+    </div>
+
+    <!-- Bottom-Right GOOD HOPE SCHOOL NEWS Logo Bug -->
+    <div class="ghs-news-bug" aria-label="Good Hope School News">
+      <img class="ghs-bug-crest" src="./assets/good_hope_logo.png" alt="Good Hope School Crest" />
+      <div class="ghs-bug-ribbons">
+        <div class="ghs-ribbon-top"><span>GOOD HOPE SCHOOL</span></div>
+        <div class="ghs-ribbon-bottom"><span>NEWS</span></div>
+      </div>
+    </div>
+
+    <!-- Bottom Lower-Third & Live Ticker -->
+    <footer class="lower-third">
+      <div class="breaking-bar">
+        <div class="breaking-tag">NEWS REPORT</div>
+        <div class="breaking-content">
+          <div class="breaking-headline" id="lowerHeadline">Super Typhoon Mangkhut: Lessons on Disaster Preparedness</div>
+          <div class="breaking-sub" id="lowerSub">Source: South China Morning Post (18 Sep 2018) • General Studies News Review</div>
+        </div>
+        <div class="breaking-bar-right">
+          <!-- Bottom-Right Speaker Toggle for News BGM (Shortcut: M) -->
+          <button class="bgm-btn" id="bgmBtn" title="Toggle TV News Background Music (Shortcut: M)" aria-label="Toggle TV News Background Music">
+            <svg id="bgmIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <svg id="bgmIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span id="bgmLabel">BGM OFF</span>
+          </button>
+          <audio id="customBgmAudio" src="./assets/tvb_news_bgm.mp3" loop preload="none"></audio>
+        </div>
+      </div>
+      <div class="ticker-wrap">
+        <div class="ticker-track">
+          <span><strong>WEATHER ARCHIVE:</strong> HURRICANE SIGNAL NO. 10 FOR 10 HOURS (16 SEP 2018)</span>
+          <span>•</span>
+          <span>WINDS EXCEEDED 230 KM/H ACROSS HONG KONG</span>
+          <span>•</span>
+          <span>50,000+ TREES UPROOTED &amp; COASTAL FLOODING IN HENG FA CHUEN AND LEI YUE MUN</span>
+          <span>•</span>
+          <span><strong>KEY MESSAGE:</strong> STAY PREPARED, STAY ALERT, PROTECT OUR CITY</span>
+          <span>•</span>
+          <span><strong>WEATHER ARCHIVE:</strong> HURRICANE SIGNAL NO. 10 FOR 10 HOURS (16 SEP 2018)</span>
+          <span>•</span>
+          <span><strong>KEY MESSAGE:</strong> STAY PREPARED, STAY ALERT, PROTECT OUR CITY</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+<script>
+  const scenes = document.querySelectorAll('.scene');
+  const sceneBtns = document.querySelectorAll('.ctrl-btn[data-target]');
+  const lowerHeadline = document.getElementById('lowerHeadline');
+  const lowerSub = document.getElementById('lowerSub');
+  const dock = document.getElementById('controlsDock');
+  const timerBadge = document.getElementById('timerBadge');
+  const timerText = document.getElementById('timerText');
+  const prompterBox = document.getElementById('prompterBox');
+
+  const lowerMeta = {
+    1: ['Super Typhoon Mangkhut: Lessons on Disaster Preparedness', 'Source: South China Morning Post (18 Sep 2018) • General Studies News Review'],
+    2: ['Featured News Article: SCMP (18 September 2018)', 'Headline: "Hong Kong faces days of uncertainty as it struggles to recover from monster storm Typhoon Mangkhut"'],
+    3: ['Summary: Signal No. 10 Battered Hong Kong on 16 Sep 2018', '230+ km/h gusts • 50,000+ fallen trees • Coastal storm surges • 450+ injuries'],
+    4: ['Stance & Significance: Why Typhoons Matter to Everyone', 'Objective & concerned stance • Impacts on families, classmates, society, and the world'],
+    5: ['Comments & Suggestions: Building a Safer City', 'Prepare early, stay indoors, clear drains, and protect coastal communities'],
+    6: ['Conclusion: Nature Is Powerful — Early Preparation Saves Lives', 'Thank you for watching Good Hope News Network • Topic: Natural Disasters']
+  };
+
+  let currentScene = 1;
+  function setScene(num) {
+    if (num < 1 || num > 6) return;
+    currentScene = num;
+    scenes.forEach(s => s.classList.toggle('active', Number(s.dataset.scene) === num));
+    sceneBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.target) === num));
+    if (lowerMeta[num]) {
+      lowerHeadline.textContent = lowerMeta[num][0];
+      lowerSub.textContent = lowerMeta[num][1];
+    }
+  }
+
+  sceneBtns.forEach(btn => {
+    btn.addEventListener('click', () => setScene(Number(btn.dataset.target)));
+  });
+
+  // Timer (Target: 0:40 - 1:00)
+  let timerInterval = null;
+  let seconds = 0;
+  function toggleTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerBadge.classList.remove('visible', 'target-zone', 'over-zone');
+      seconds = 0;
+      timerText.textContent = '00:00';
+    } else {
+      seconds = 0;
+      timerBadge.classList.add('visible');
+      timerBadge.classList.remove('target-zone', 'over-zone');
+      timerText.textContent = '00:00';
+      timerInterval = setInterval(() => {
+        seconds++;
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        timerText.textContent = `${m}:${s}`;
+        timerBadge.classList.toggle('target-zone', seconds >= 40 && seconds <= 60);
+        timerBadge.classList.toggle('over-zone', seconds > 60);
+      }, 1000);
+    }
+  }
+
+  function togglePrompter() {
+    prompterBox.classList.toggle('visible');
+  }
+
+  function toggleHideDock() {
+    dock.classList.toggle('hidden');
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+
+  // TV News Broadcast Background Music (Supports optional ./assets/tvb_news_bgm.mp3 or built-in Web Audio HK Newsroom Theme)
+  const bgmBtn = document.getElementById('bgmBtn');
+  const bgmIconOff = document.getElementById('bgmIconOff');
+  const bgmIconOn = document.getElementById('bgmIconOn');
+  const bgmLabel = document.getElementById('bgmLabel');
+  const customBgmAudio = document.getElementById('customBgmAudio');
+
+  let bgmPlaying = false;
+  let audioCtx = null;
+  let synthTimer = null;
+  let synthStopTimeout = null;
+  let synthActive = false;
+  let mp3FadeInterval = null;
+  let masterGain = null;
+  let stepIndex = 0;
+  const FADE_DURATION_SEC = 1.4;
+
+  // Classic HK TV Evening News broadcast pulse & fanfare progression (C minor / dramatic broadcast rhythm)
+  const bassSeq = [130.81, 130.81, 155.56, 130.81, 174.61, 174.61, 155.56, 146.83]; // C3, Eb3, F3, D3
+  const pulseSeq = [523.25, 622.25, 783.99, 622.25, 587.33, 698.46, 783.99, 932.33]; // Crisp newsroom arpeggio
+  const fanfareChords = [
+    [261.63, 311.13, 392.00], // Cm
+    [261.63, 311.13, 392.00],
+    [233.08, 293.66, 349.23], // Bb
+    [207.65, 261.63, 311.13], // Ab
+    [196.00, 246.94, 293.66], // G
+    [261.63, 311.13, 392.00], // Cm
+    [233.08, 293.66, 349.23], // Bb
+    [196.00, 293.66, 392.00]  // Gsus4/G
+  ];
+
+  function playTone(freq, type, duration, gainVal, attack = 0.01) {
+    if (!audioCtx || !masterGain) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(gainVal, now + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(g);
+    g.connect(masterGain);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function startNewsSynth() {
+    if (synthStopTimeout) {
+      clearTimeout(synthStopTimeout);
+      synthStopTimeout = null;
+    }
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    if (synthActive && masterGain) {
+      // Cancel pending fade-out and smoothly restore volume
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.001), now);
+      masterGain.gain.linearRampToValueAtTime(0.22, now + 0.3);
+      return;
+    }
+
+    masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0.001, now);
+    masterGain.gain.linearRampToValueAtTime(0.22, now + 0.35); // Gentle fade-in
+    masterGain.connect(audioCtx.destination);
+
+    synthActive = true;
+    stepIndex = 0;
+    const tickMs = 210; // ~142 BPM crisp TV newsroom pulse
+    function tick() {
+      if (!synthActive) return;
+      const barStep = stepIndex % 8;
+      // Crisp teleprinter / broadcast pulse
+      playTone(pulseSeq[barStep], 'triangle', 0.14, 0.16, 0.005);
+      // Urgent rhythmic news bass on beats 0, 2, 4, 6
+      if (barStep % 2 === 0) {
+        playTone(bassSeq[barStep], 'sawtooth', 0.22, 0.12, 0.01);
+      }
+      // Signature brassy TV news fanfare chord on beat 0 & 4
+      if (barStep === 0 || barStep === 4) {
+        const chordIdx = Math.floor(stepIndex / 4) % fanfareChords.length;
+        fanfareChords[chordIdx].forEach(f => playTone(f, 'sawtooth', 0.65, 0.08, 0.03));
+      }
+      stepIndex++;
+    }
+    tick();
+    synthTimer = setInterval(tick, tickMs);
+  }
+
+  function fadeOutNewsSynth() {
+    if (!synthActive || !masterGain || !audioCtx) return;
+    if (synthStopTimeout) {
+      clearTimeout(synthStopTimeout);
+      synthStopTimeout = null;
+    }
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+    masterGain.gain.exponentialRampToValueAtTime(0.0001, now + FADE_DURATION_SEC);
+
+    synthStopTimeout = setTimeout(() => {
+      synthActive = false;
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+      if (masterGain) {
+        masterGain.disconnect();
+        masterGain = null;
+      }
+      synthStopTimeout = null;
+    }, FADE_DURATION_SEC * 1000 + 60);
+  }
+
+  function fadeOutCustomAudio() {
+    if (customBgmAudio.paused) return;
+    if (mp3FadeInterval) clearInterval(mp3FadeInterval);
+    const startVol = customBgmAudio.volume;
+    const steps = 28;
+    const stepMs = (FADE_DURATION_SEC * 1000) / steps;
+    let currentStep = 0;
+    mp3FadeInterval = setInterval(() => {
+      currentStep++;
+      const nextVol = Math.max(0, startVol * (1 - currentStep / steps));
+      customBgmAudio.volume = nextVol;
+      if (currentStep >= steps || nextVol <= 0.001) {
+        clearInterval(mp3FadeInterval);
+        mp3FadeInterval = null;
+        customBgmAudio.pause();
+        customBgmAudio.volume = 0.25;
+      }
+    }, stepMs);
+  }
+
+  function updateBgmUI() {
+    bgmBtn.classList.toggle('playing', bgmPlaying);
+    bgmIconOff.style.display = bgmPlaying ? 'none' : 'block';
+    bgmIconOn.style.display = bgmPlaying ? 'block' : 'none';
+    bgmLabel.textContent = bgmPlaying ? 'BGM ON' : 'BGM OFF';
+  }
+
+  async function toggleBgm() {
+    if (bgmPlaying) {
+      bgmPlaying = false;
+      fadeOutCustomAudio();
+      fadeOutNewsSynth();
+      updateBgmUI();
+      return;
+    }
+    if (mp3FadeInterval) {
+      clearInterval(mp3FadeInterval);
+      mp3FadeInterval = null;
+    }
+    bgmPlaying = true;
+    updateBgmUI();
+    try {
+      customBgmAudio.volume = 0.25;
+      await customBgmAudio.play();
+    } catch (_) {
+      // Fallback cleanly to built-in Web Audio TV Newsroom Theme when no custom MP3 is provided
+      if (bgmPlaying) startNewsSynth();
+    }
+  }
+
+  bgmBtn.addEventListener('click', toggleBgm);
+
+  document.getElementById('btnTimer').addEventListener('click', toggleTimer);
+  document.getElementById('btnPrompter').addEventListener('click', togglePrompter);
+  document.getElementById('btnHide').addEventListener('click', toggleHideDock);
+  document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key >= '1' && e.key <= '6') setScene(Number(e.key));
+    else if (e.key === 'ArrowRight') setScene(currentScene < 6 ? currentScene + 1 : 1);
+    else if (e.key === 'ArrowLeft') setScene(currentScene > 1 ? currentScene - 1 : 6);
+    else if (e.key.toLowerCase() === 't') toggleTimer();
+    else if (e.key.toLowerCase() === 'p') togglePrompter();
+    else if (e.key.toLowerCase() === 'h') toggleHideDock();
+    else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+    else if (e.key.toLowerCase() === 'm') toggleBgm();
+  });
+
+  // Support optional ?scene=2 URL param
+  const urlScene = Number(new URLSearchParams(window.location.search).get('scene'));
+  if (urlScene >= 1 && urlScene <= 6) setScene(urlScene);
+</script>
+</body>
+</html>
