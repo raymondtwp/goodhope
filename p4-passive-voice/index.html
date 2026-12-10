@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starlight Grammar · P.4 Passive Voice Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHomeBtn" title="Back to Home">
+        <div class="brand-logo">✨</div>
+        <div>
+          <div class="brand-title">Starlight Grammar</div>
+          <div class="brand-sub">P.4 Passive Voice · Active vs Passive</div>
+        </div>
+      </div>
+
+      <div class="top-stats">
+        <div class="pill pill-stars" title="Your Stars">⭐ <span id="starCount">0</span></div>
+        <div class="pill pill-streak" title="Current Streak">🔥 <span id="streakCount">0</span></div>
+        <button class="pill pill-btn" id="langToggleBtn" title="Switch Hint Language">
+          🌐 <span id="langLabel">中文提示：開</span>
+        </button>
+        <button class="pill pill-btn" id="soundToggleBtn" title="Toggle Sound Effects">
+          <span id="soundLabel">🔊</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" id="mainNav">
+      <button class="nav-tab active" data-tab="home">🎮 Play &amp; Practice</button>
+      <button class="nav-tab" data-tab="quiz">📝 10-Mark Mock Quiz</button>
+      <button class="nav-tab" data-tab="cheatsheet">💡 Magic Cheat Sheet</button>
+      <button class="nav-tab" data-tab="mistakes">📓 Mistake Notebook <span class="badge-count hidden" id="mistakeBadge">0</span></button>
+      <button class="nav-tab" data-tab="garden">🎀 Sticker Garden</button>
+    </nav>
+
+    <!-- ==================== VIEW 1: HOME / MODE SELECTOR ==================== -->
+    <section id="view-home">
+      <div class="hero-card">
+        <div class="hero-text">
+          <h1 id="heroGreeting">Ready to level up Passive Voice? ✨</h1>
+          <p id="heroSub">
+            6 fun game modes + brand-new questions every time! Master Simple Present &amp; Simple Past Passive, hidden passives without "by", phrasal verbs, and tricky objects!
+          </p>
+          <div class="hero-actions">
+            <button class="btn-fun btn-white" id="startMixBtn">🎲 Start Adventure Mix (8 Qs)</button>
+            <button class="btn-fun btn-amber" id="startQuizHeroBtn">📝 Try 10-Mark Mock Quiz</button>
+          </div>
+        </div>
+        <div class="hero-mascot" id="heroMascot" aria-label="Mochi Mascot">🦉</div>
+      </div>
+
+      <div class="section-head">
+        <h2>Choose a Game Mode</h2>
+        <span class="pool-badge" id="poolBadge">✨ 1,800+ unique questions · 0 seen</span>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-card" data-mode="voice-radar">
+          <div class="mode-top">
+            <div class="mode-icon bg-violet">⚡</div>
+            <span class="mode-tag bg-coral">No-"by" Trainer</span>
+          </div>
+          <h3>Voice Radar</h3>
+          <p>Spot Active vs Passive fast! Especially trains hidden passive sentences WITHOUT "by" (like "The statue was shipped").</p>
+          <div class="mode-foot"><span>Simple Present &amp; Past</span><span>Play →</span></div>
+        </div>
+
+        <div class="mode-card" data-mode="builder">
+          <div class="mode-top">
+            <div class="mode-icon bg-mint">🧩</div>
+            <span class="mode-tag bg-mint">Tap Tiles</span>
+          </div>
+          <h3>Sentence Builder</h3>
+          <p>Tap colourful word tiles to turn Active sentences into Passive! Avoid cheeky trap tiles like wrong subjects or tenses.</p>
+          <div class="mode-foot"><span>Word Order &amp; Objects</span><span>Play →</span></div>
+        </div>
+
+        <div class="mode-card" data-mode="rewrite">
+          <div class="mode-top">
+            <div class="mode-icon bg-coral">✍️</div>
+            <span class="mode-tag bg-violet">Worksheet Part A</span>
+          </div>
+          <h3>Rewrite Challenge</h3>
+          <p>Just like Part A of your quiz! Rewrite sentences into Passive Voice — checks double objects, phrasal verbs &amp; capital letters!</p>
+          <div class="mode-foot"><span>Smart Feedback</span><span>Play →</span></div>
+        </div>
+
+        <div class="mode-card" data-mode="story">
+          <div class="mode-top">
+            <div class="mode-icon bg-amber">📖</div>
+            <span class="mode-tag bg-amber">Worksheet Part B</span>
+          </div>
+          <h3>Story Cloze Mission</h3>
+          <p>16 exciting stories (Eiffel Tower, Peak Tram, Pandas, Chocolate, Moon Landing...) with Active &amp; Passive blanks!</p>
+          <div class="mode-foot"><span>16 Unique Stories</span><span>Play →</span></div>
+        </div>
+
+        <div class="mode-card" data-mode="detective">
+          <div class="mode-top">
+            <div class="mode-icon bg-sky">🔍</div>
+            <span class="mode-tag bg-sky">Be the Teacher!</span>
+          </div>
+          <h3>Mistake Detective</h3>
+          <p>Catch sneaky grammar bugs! Spot missing "was/were", lowercase "mum", dropped "up", and wrong subjects.</p>
+          <div class="mode-foot"><span>Error Spotting</span><span>Play →</span></div>
+        </div>
+
+        <div class="mode-card" data-mode="verb-ninja">
+          <div class="mode-top">
+            <div class="mode-icon bg-pink">🥷</div>
+            <span class="mode-tag bg-pink">90+ Verbs</span>
+          </div>
+          <h3>Verb Ninja Blitz</h3>
+          <p>Master irregular past participles (give→given, bring→brought) and double-letter traps (ship→shipped, wrap→wrapped)!</p>
+          <div class="mode-foot"><span>Speed Mastery</span><span>Play →</span></div>
+        </div>
+      </div>
+
+      <!-- Skill Mastery Dashboard -->
+      <div class="skills-panel">
+        <div class="section-head" style="margin-bottom: 4px;">
+          <h2>📊 Your P.4 Grammar Superpowers</h2>
+          <button class="btn-fun btn-ghost" id="resetSeenBtn" style="padding: 6px 12px; font-size: 0.82rem;">🔄 Refresh Question History</button>
+        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRACTICE ARENA ==================== -->
+    <section id="view-arena" class="hidden">
+      <div class="arena-wrap">
+        <div class="arena-header">
+          <button class="btn-fun btn-ghost" id="exitArenaBtn">← Back to Modes</button>
+          <div class="arena-progress">
+            <div class="arena-progress-label">
+              <span id="arenaModeTitle">Practice</span>
+              <span id="arenaStepText">1 / 8</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="arenaProgressFill" style="width: 12%;"></div>
+            </div>
+          </div>
+          <div class="pill pill-stars">⭐ +<span id="sessionStars">0</span></div>
+        </div>
+
+        <div class="question-card" id="questionStage"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 10-MARK MOCK QUIZ ==================== -->
+    <section id="view-quiz" class="hidden">
+      <div class="arena-wrap">
+        <div class="section-head">
+          <h2>📝 P.4 Passive Voice Mock Quiz (10 Marks)</h2>
+          <button class="btn-fun btn-primary" id="newQuizBtn">✨ Generate Fresh Quiz</button>
+        </div>
+        <div id="quizScoreBanner" class="score-banner hidden"></div>
+        <div class="quiz-paper" id="quizPaper"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: MAGIC CHEAT SHEET ==================== -->
+    <section id="view-cheatsheet" class="hidden">
+      <div class="section-head">
+        <h2>💡 P.4 Passive Voice Magic Cheat Sheet</h2>
+        <span class="pool-badge">Made for your exact quiz topics!</span>
+      </div>
+
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h3>🪄 1. The Passive Formula</h3>
+          <div class="formula-pill">Simple Present: am / is / are (+ not) + Past Participle</div>
+          <div class="formula-pill">Simple Past: was / were (+ not) + Past Participle</div>
+          <p><strong>Time Clues:</strong><br/>
+            • <em>every day / usually / facts</em> → <strong>is / are</strong><br/>
+            • <em>yesterday / last week / in 1884</em> → <strong>was / were</strong>
+          </p>
+        </div>
+
+        <div class="cheat-card">
+          <h3>🥷 2. The No-"By" Secret Trick!</h3>
+          <p>Even if there is <strong>NO "by ..."</strong>, it can STILL be Passive! Always ask: <em>"Can the subject do this action by itself?"</em></p>
+          <p style="margin-top:8px;">
+            <span class="example-bad">It completed in 1884.</span><br/>
+            <span class="example-good">✅ It was completed in 1884.</span><br/>
+            <span class="example-bad">The statue shipped to New York.</span><br/>
+            <span class="example-good">✅ The statue was shipped to New York.</span>
+          </p>
+          <p style="margin-top:6px; font-size:0.88rem; color:var(--ink-soft);">中文秘訣：問自己「件嘢識唔識自己做呢個動作？」唔識就一定要加 <strong>is/are/was/were</strong>！</p>
+        </div>
+
+        <div class="cheat-card">
+          <h3>🎯 3. Object Hunter (Don't pick the place!)</h3>
+          <p>Active: <em>Mum did not bring <strong>Mary</strong> to the park yesterday.</em></p>
+          <p style="margin-top:8px;">
+            Who was brought? <strong>Mary</strong>! (Not "the park"!)<br/>
+            <span class="example-bad">The park was not brought...</span><br/>
+            <span class="example-good">✅ Mary was not brought to the park by Mum yesterday.</span>
+          </p>
+        </div>
+
+        <div class="cheat-card">
+          <h3>🔗 4. Phrasal Verbs Stay Together!</h3>
+          <p>Never drop the little word (<em>up, after, away, out</em>)!</p>
+          <p style="margin-top:8px;">
+            Active: <em>Mum <strong>picks up</strong> Jenny at school.</em><br/>
+            <span class="example-good">✅ Jenny is <strong>picked up</strong> by <strong>Mum</strong> at school.</span>
+          </p>
+          <p style="margin-top:6px; font-size:0.88rem; color:var(--coral); font-weight:800;">⭐ Remember CAPITAL letters for Mum, Dad, Grandma, and names!</p>
+        </div>
+
+        <div class="cheat-card">
+          <h3>🎁 5. Double-Object Sentences (2 Right Ways!)</h3>
+          <p>Active: <em>The teacher told <strong>the children</strong> <strong>a joke</strong>.</em></p>
+          <p style="margin-top:8px;">
+            <span class="example-good">✅ Way 1: The children were told a joke by the teacher.</span><br/>
+            <span class="example-good">✅ Way 2: A joke was told <u>to</u> the children by the teacher.</span>
+          </p>
+          <p style="margin-top:6px; font-size:0.88rem; color:var(--ink-soft);">注意次序：「to the children」放喺「by the teacher」前面最自然！</p>
+        </div>
+
+        <div class="cheat-card">
+          <h3>✍️ 6. Spelling &amp; Irregular Traps</h3>
+          <p>
+            • <strong>Double letter:</strong> ship → <strong>shipped</strong>, wrap → <strong>wrapped</strong>, drop → <strong>dropped</strong><br/>
+            • <strong>y → ied:</strong> carry → <strong>carried</strong>, tidy → <strong>tidied</strong><br/>
+            • <strong>Irregulars:</strong> give → <strong>given</strong>, bring → <strong>brought</strong>, tell → <strong>told</strong>, write → <strong>written</strong>, steal → <strong>stolen</strong>, hide → <strong>hidden</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: MISTAKE NOTEBOOK ==================== -->
+    <section id="view-mistakes" class="hidden">
+      <div class="section-head">
+        <h2>📓 Mistake Notebook (錯題本)</h2>
+        <button class="btn-fun btn-ghost" id="clearMistakesBtn">🗑️ Clear All</button>
+      </div>
+      <div id="mistakesList"></div>
+    </section>
+
+    <!-- ==================== VIEW 6: STICKER GARDEN ==================== -->
+    <section id="view-garden" class="hidden">
+      <div class="section-head">
+        <h2>🎀 Sticker Garden</h2>
+        <span class="pool-badge">Earn ⭐ stars in games to adopt cute stickers!</span>
+      </div>
+      <div class="sticker-grid" id="stickerGrid"></div>
+
+      <div class="section-head">
+        <h2>🏆 Achievement Badges</h2>
+      </div>
+      <div class="sticker-grid" id="badgeGrid"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
