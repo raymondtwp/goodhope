@@ -7,10 +7,10 @@ window.Generators = window.Generators || {};
   const U = window.MathsUtils;
 
   // --------------------------------------------------------------------------
-  // 4B Chapter 12: Multiples
+  // 4B Chapter 12: Multiples (Upgraded with GHPS WS 6.1 & HKAT-WS 6.7)
   // --------------------------------------------------------------------------
   window.Generators['4b-ch12'] = function () {
-    const subtype = U.randInt(1, 3);
+    const subtype = U.randInt(1, 7);
 
     if (subtype === 1) {
       // Find the Nth multiple of a number
@@ -62,27 +62,128 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 3: Largest multiple of X smaller than Y
-    const base = U.randInt(6, 15);
-    const limit = U.randInt(50, 120);
-    const ans = Math.floor((limit - 1) / base) * base;
+    if (subtype === 3) {
+      // Largest multiple of X smaller than Y
+      const base = U.randInt(6, 15);
+      const limit = U.randInt(50, 120);
+      const ans = Math.floor((limit - 1) / base) * base;
+      return {
+        chapterId: '4b-ch12',
+        type: 'number',
+        fingerprint: `4b12-max-${base}-${limit}`,
+        badge: 'Multiples in Range 範圍內的倍數',
+        prompt: `What is the <strong>largest multiple of ${base}</strong> that is smaller than <strong>${limit}</strong>?`,
+        answer: ans,
+        explainEn: `Divide ${limit - 1} by ${base}: ${Math.floor((limit - 1) / base)} × ${base} = <strong>${ans}</strong>.<br>The next multiple is ${ans + base}, which is not smaller than ${limit}.`,
+        explainZh: `搵細過 ${limit} 嘅最大 ${base} 嘅倍數：<br>${base} × ${ans / base} = <strong>${ans}</strong>（下一個倍數係 ${ans + base}，已經超過咗 ${limit}）。`
+      };
+    }
+
+    if (subtype === 4) {
+      // GHPS WS 6.1 Q6(b)(c): Next / Previous multiple of N
+      const base = U.randInt(11, 19);
+      const k = U.randInt(9, 22);
+      const given = base * k;
+      const askNext = Math.random() < 0.5;
+      const ans = askNext ? given + base : given - base;
+      return {
+        chapterId: '4b-ch12',
+        type: 'number',
+        fingerprint: `4b12-adj-${base}-${given}-${askNext}`,
+        badge: 'GHPS WS 6.1 相鄰倍數',
+        prompt: `<strong>${given}</strong> is a multiple of <strong>${base}</strong>. What is the <strong>${askNext ? 'next' : 'previous'}</strong> multiple of ${base}?`,
+        answer: ans,
+        explainEn: `To find the ${askNext ? 'next' : 'previous'} multiple of ${base}, simply ${askNext ? 'add' : 'subtract'} ${base}:<br>${given} ${askNext ? '+' : '−'} ${base} = <strong>${ans}</strong>.`,
+        explainZh: `搵下一個／上一個 ${base} 嘅倍數，直接${askNext ? '加' : '減'} ${base} 就得：<br>${given} ${askNext ? '+' : '−'} ${base} = <strong>${ans}</strong>！`
+      };
+    }
+
+    if (subtype === 5) {
+      // GHPS WS 6.1 Q7 & HKAT Q3: Closest multiple of base to target!
+      const base = U.pick([6, 7, 8, 9, 11, 12, 13]);
+      const target = U.pick([100, 110, 120, 150, 200]);
+      const low = Math.floor(target / base) * base;
+      const high = low + base;
+      // Avoid exact tie
+      const dLow = target - low;
+      const dHigh = high - target;
+      const ans = dLow < dHigh ? low : high;
+      const other = ans === low ? high : low;
+      return {
+        chapterId: '4b-ch12',
+        type: 'number',
+        fingerprint: `4b12-close-${base}-${target}`,
+        badge: 'GHPS HKAT 最接近倍數',
+        prompt: `Among the multiples of <strong>${base}</strong>, which one is the <strong>closest to ${target}</strong>?`,
+        answer: ans,
+        explainEn: `Find the two multiples of ${base} on either side of ${target}:<br>• ${low} (distance = ${dLow})<br>• ${high} (distance = ${dHigh})<br>Since ${Math.min(dLow, dHigh)} < ${Math.max(dLow, dHigh)}, <strong>${ans}</strong> is closest to ${target}!`,
+        explainZh: `先搵出 ${target} 左右兩邊最接近嘅 ${base} 嘅倍數：<br>• ${low}（同 ${target} 相差 ${dLow}）<br>• ${high}（同 ${target} 相差 ${dHigh}）<br>所以 <strong>${ans}</strong> 最接近 ${target}！（記住可以大過 ${target} 㗎！）`,
+        diagnose: (u) => {
+          if (Number(u) === other) return `小心！${other} 同 ${target} 相差 ${Math.abs(target - other)}，但 <strong>${ans}</strong> 同 ${target} 只係相差 ${Math.abs(target - ans)}，仲接近呀！`;
+          return null;
+        }
+      };
+    }
+
+    if (subtype === 6) {
+      // GHPS WS 6.1 Q6(d) & Q8: Count multiples up to 100 OR "X is the __th multiple of Y"
+      if (Math.random() < 0.5) {
+        const base = U.randInt(7, 18);
+        const limit = U.pick([100, 120, 150]);
+        const ans = Math.floor(limit / base);
+        return {
+          chapterId: '4b-ch12',
+          type: 'number',
+          unit: 'multiples',
+          fingerprint: `4b12-cnt-${base}-${limit}`,
+          badge: 'GHPS WS 6.1 數出倍數',
+          prompt: `For numbers up to <strong>${limit}</strong>, how many <strong>multiples of ${base}</strong> are there?`,
+          answer: ans,
+          explainEn: `Divide ${limit} by ${base}: ${limit} ÷ ${base} = <strong>${ans}</strong> (remainder ${limit % base}).<br>So there are <strong>${ans}</strong> multiples of ${base} up to ${limit}.`,
+          explainZh: `直接用除法：${limit} ÷ ${base} = <strong>${ans}</strong> ... ${limit % base}，所以 1 至 ${limit} 之間共有 <strong>${ans}</strong> 個 ${base} 嘅倍數。`
+        };
+      } else {
+        const base = U.randInt(4, 15);
+        const nth = U.randInt(12, 32);
+        const val = base * nth;
+        return {
+          chapterId: '4b-ch12',
+          type: 'number',
+          unit: 'th multiple',
+          fingerprint: `4b12-which-${val}-${base}`,
+          badge: 'GHPS WS 6.1 第幾個倍數',
+          prompt: `<strong>${val}</strong> is the <strong>[ ? ]-th</strong> multiple of <strong>${base}</strong>.`,
+          answer: nth,
+          explainEn: `Divide ${val} by ${base}: ${val} ÷ ${base} = <strong>${nth}</strong>.<br>So ${val} is the <strong>${nth}th</strong> multiple of ${base}.`,
+          explainZh: `用除法：${val} ÷ ${base} = <strong>${nth}</strong>，所以 ${val} 係 ${base} 嘅第 <strong>${nth}</strong> 個倍數。`
+        };
+      }
+    }
+
+    // Subtype 7: GHPS HKAT-WS 6.7 Q6 — Sum of a-th, b-th, c-th multiples of T!
+    const pickOrds = U.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3).sort((a, b) => a - b);
+    const ordNames = { 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth' };
+    const ans = pickOrds[0] + pickOrds[1] + pickOrds[2];
+    const prod = pickOrds[0] * pickOrds[1] * pickOrds[2];
+    const opts = U.uniqueOptions(ans, [prod, ans - 1, ans + 2, pickOrds[2], pickOrds[1] + pickOrds[2]]);
     return {
       chapterId: '4b-ch12',
-      type: 'number',
-      fingerprint: `4b12-max-${base}-${limit}`,
-      badge: 'Multiples in Range 範圍內的倍數',
-      prompt: `What is the <strong>largest multiple of ${base}</strong> that is smaller than <strong>${limit}</strong>?`,
-      answer: ans,
-      explainEn: `Divide ${limit - 1} by ${base}: ${Math.floor((limit - 1) / base)} × ${base} = <strong>${ans}</strong>.<br>The next multiple is ${ans + base}, which is not smaller than ${limit}.`,
-      explainZh: `搵細過 ${limit} 嘅最大 ${base} 嘅倍數：<br>${base} × ${ans / base} = <strong>${ans}</strong>（下一個倍數係 ${ans + base}，已經超過咗 ${limit}）。`
+      type: 'mcq',
+      fingerprint: `4b12-hkatT-${pickOrds.join('-')}`,
+      badge: 'GHPS HKAT 代數倍數題',
+      prompt: `The first multiple of <strong>T</strong> is T. How many times of T is the <strong>sum</strong> of the <strong>${ordNames[pickOrds[0]]}</strong>, <strong>${ordNames[pickOrds[1]]}</strong> and <strong>${ordNames[pickOrds[2]]}</strong> multiples of T?`,
+      options: opts,
+      answer: String(ans),
+      explainEn: `The ${ordNames[pickOrds[0]]}, ${ordNames[pickOrds[1]]} and ${ordNames[pickOrds[2]]} multiples of T are ${pickOrds[0]}×T, ${pickOrds[1]}×T and ${pickOrds[2]}×T.<br>Sum = (${pickOrds[0]} + ${pickOrds[1]} + ${pickOrds[2]}) × T = <strong>${ans}</strong> × T!`,
+      explainZh: `T 嘅第 ${pickOrds[0]}、第 ${pickOrds[1]} 同第 ${pickOrds[2]} 個倍數分別係 ${pickOrds[0]}個T、${pickOrds[1]}個T 同 ${pickOrds[2]}個T。<br>加埋一齊 = ${pickOrds[0]} + ${pickOrds[1]} + ${pickOrds[2]} = <strong>${ans}</strong> 倍！`
     };
   };
 
   // --------------------------------------------------------------------------
-  // 4B Chapter 13: Factors
+  // 4B Chapter 13: Factors (Upgraded with GHPS WS 6.2, 6.3 & HKAT-WS 6.7)
   // --------------------------------------------------------------------------
   window.Generators['4b-ch13'] = function () {
-    const subtype = U.randInt(1, 3);
+    const subtype = U.randInt(1, 8);
 
     if (subtype === 1) {
       // Multi-select: Select ALL factors of N from a list
@@ -134,12 +235,11 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 3: Relation between factors and multiples
-    const f = U.randInt(3, 12);
-    const k = U.randInt(3, 9);
-    const m = f * k;
-    const askFactor = Math.random() < 0.5;
-    if (askFactor) {
+    if (subtype === 3) {
+      // Relation between factors and multiples
+      const f = U.randInt(3, 12);
+      const k = U.randInt(3, 9);
+      const m = f * k;
       return {
         chapterId: '4b-ch13',
         type: 'mcq',
@@ -156,25 +256,113 @@ window.Generators = window.Generators || {};
         explainEn: `<strong>Factors are smaller (or equal)</strong>; <strong>Multiples are larger (or equal)</strong>.<br>Since ${f} × ${k} = ${m}: ${f} and ${k} are <em>factors</em> of ${m}, and ${m} is a <em>multiple</em> of ${f} and ${k}.`,
         explainZh: `記住口訣：<strong>「因數細（或相等），倍數大（或相等）」</strong>！<br>因為 ${f} × ${k} = ${m}，所以 ${f} 係 ${m} 嘅<strong>因數 (factor)</strong>，而 ${m} 係 ${f} 嘅<strong>倍數 (multiple)</strong>。`
       };
-    } else {
+    }
+
+    if (subtype === 4) {
+      // GHPS WS p.4 Q8: Difference between largest and smallest factor is D!
+      const n = U.pick([14, 16, 18, 20, 22, 24, 28, 30, 36]);
+      const diff = n - 1;
+      const factors = U.getFactors(n);
+      const askCount = Math.random() < 0.5;
       return {
         chapterId: '4b-ch13',
         type: 'number',
-        fingerprint: `4b13-both-${m}`,
-        badge: 'Special Property 特別性質',
-        prompt: `What number is <strong>BOTH</strong> a factor of <strong>${m}</strong> AND a multiple of <strong>${m}</strong>?`,
-        answer: m,
-        explainEn: `The largest factor of ${m} is <strong>${m}</strong>, and the smallest multiple of ${m} is also <strong>${m}</strong>!`,
-        explainZh: `${m} 最大嘅因數係佢自己 (${m})，最小嘅倍數都係佢自己 (${m})，所以同時係因數又係倍數嘅數就係 <strong>${m}</strong>！`
+        unit: askCount ? 'factors' : '',
+        fingerprint: `4b13-diff-${n}-${askCount}`,
+        badge: 'GHPS WS 6.2 最大與最小因數差',
+        prompt: `The <strong>difference</strong> between the <strong>largest</strong> and the <strong>smallest</strong> factor of a number is <strong>${diff}</strong>. ${askCount ? 'How many factors does this number have?' : 'What is this number?'}`,
+        answer: askCount ? factors.length : n,
+        explainEn: `The smallest factor of ANY number is always <strong>1</strong>, and the largest factor is the <strong>number itself</strong>.<br>Step 1: Number − 1 = ${diff} → Number = ${diff} + 1 = <strong>${n}</strong>.${askCount ? `<br>Step 2: Factors of ${n} are ${factors.join(', ')} → <strong>${factors.length}</strong> factors.` : ''}`,
+        explainZh: `重要概念：任何數最小嘅因數一定係 <strong>1</strong>，最大嘅因數係<strong>佢自己</strong>！<br>步驟 1：原本個數 − 1 = ${diff} → 原本個數 = ${diff} + 1 = <strong>${n}</strong>。${askCount ? `<br>步驟 2：${n} 嘅因數有 ${factors.join(', ')}，共 <strong>${factors.length}</strong> 個。` : ''}`
       };
     }
+
+    if (subtype === 5) {
+      // GHPS WS p.4 Challenge 1 & 2: Rainbow factor pairing! "All factors are 1, 2, 4, ▲, 38 and ●"
+      const n = U.pick([28, 36, 42, 44, 52, 68, 76, 84, 92]);
+      const f = U.getFactors(n);
+      const secondLast = f[f.length - 2]; // paired with 2!
+      const nth = U.pick([1, 3, 4, 5]);
+      const askMult = nth > 1;
+      const displayList = f.slice(0, -1).map((v, i) => (i === f.length - 3 && f.length >= 6 ? '▲' : String(v))).concat(['●']).join(', ');
+      const ans = askMult ? n * nth : n;
+      const ord = nth === 3 ? '3rd' : `${nth}th`;
+      return {
+        chapterId: '4b-ch13',
+        type: 'number',
+        fingerprint: `4b13-rainbow-${n}-${nth}`,
+        badge: 'GHPS Challenge 彩虹配對因數題',
+        prompt: `All the factors of a number (in ascending order) are: <strong>${displayList}</strong>.<br>${askMult ? `What is the <strong>${ord} multiple</strong> of this number?` : 'What is that number (●)?'}`,
+        answer: ans,
+        explainEn: `Use <strong>rainbow pairing</strong> (2nd factor × 2nd-to-last factor = the number)!<br>Step 1: The number = 2 × ${secondLast} = <strong>${n}</strong>.${askMult ? `<br>Step 2: The ${ord} multiple = ${n} × ${nth} = <strong>${ans}</strong>.` : ''}`,
+        explainZh: `用<strong>「彩虹配對法」</strong>：第 2 個因數 × 尾二嗰個因數 = 原本個數！<br>步驟 1：原本個數 = 2 × ${secondLast} = <strong>${n}</strong>。${askMult ? `<br>步驟 2：第 ${nth} 個倍數 = ${n} × ${nth} = <strong>${ans}</strong>。` : ''}`
+      };
+    }
+
+    if (subtype === 6) {
+      // GHPS WS 6.3 Q5 & Q6: "K is a multiple of p and q, which MUST be a factor of K?"
+      const pairs = [[3, 7], [3, 11], [5, 7], [7, 11], [2, 7], [2, 11], [3, 13], [5, 11]];
+      const [p, q] = U.pick(pairs);
+      const ans = p * q;
+      const distractors = [p * (q - 2), p * (q + 1), (p + 1) * q, p + q];
+      return {
+        chapterId: '4b-ch13',
+        type: 'mcq',
+        fingerprint: `4b13-kmult-${p}-${q}`,
+        badge: 'GHPS WS 6.3 倍數與因數推理',
+        prompt: `<strong>K</strong> is a multiple of <strong>${p}</strong> and <strong>${q}</strong>. Which number below MUST be a <strong>factor of K</strong>?`,
+        options: U.uniqueOptions(ans, distractors),
+        answer: String(ans),
+        explainEn: `Since ${p} and ${q} are prime numbers and K is a multiple of both, K must be a multiple of ${p} × ${q} = <strong>${ans}</strong>.<br>Therefore, <strong>${ans}</strong> must be a factor of K!`,
+        explainZh: `因為 ${p} 同 ${q} 都係質數，K 同時係佢哋嘅倍數，所以 K 一定係 ${p} × ${q} = <strong>${ans}</strong> 嘅倍數，亦即 <strong>${ans}</strong> 一定係 K 嘅因數！`
+      };
+    }
+
+    if (subtype === 7) {
+      // GHPS HKAT-WS 6.7 Q1: "Which number has ONLY 3 factors?" (squares of primes!)
+      const sqPrimes = [4, 9, 25, 49];
+      const ans = U.pick(sqPrimes);
+      const distractors = U.shuffle([8, 12, 15, 16, 18, 21, 24, 27, 32]).slice(0, 3);
+      return {
+        chapterId: '4b-ch13',
+        type: 'mcq',
+        fingerprint: `4b13-3fac-${ans}-${distractors.join('-')}`,
+        badge: 'GHPS HKAT 只有三個因數',
+        prompt: `Which of the following numbers has <strong>3 factors ONLY</strong>?`,
+        options: U.uniqueOptions(ans, distractors),
+        answer: String(ans),
+        explainEn: `Check the factors of <strong>${ans}</strong>: ${U.getFactors(ans).join(', ')} → exactly <strong>3 factors</strong>!<br>(Tip: Only the square of a prime number — like 4, 9, 25, 49 — has exactly 3 factors!)`,
+        explainZh: `<strong>${ans}</strong> 嘅因數係：${U.getFactors(ans).join(', ')}，剛好 <strong>3 個因數</strong>！<br>（秘訣：只有「質數 × 自己」，例如 2×2=4、3×3=9、5×5=25、7×7=49，先至會剛好有 3 個因數！）`
+      };
+    }
+
+    // Subtype 8: GHPS HKAT-WS 6.7 Q4: Age & Factors ("Sam is 15 this year. Next year Mag's age is a factor...")
+    const nextAge = U.pick([12, 16, 18, 20, 24]);
+    const thisAge = nextAge - 1;
+    const allF = U.getFactors(nextAge);
+    const validF = allF.filter(x => x !== nextAge);
+    const correctStr = validF.join(', ');
+    const wrong1 = allF.join(', ');
+    const wrong2 = validF.filter(x => x !== 1).join(', ');
+    const wrong3 = U.getFactors(thisAge).filter(x => x !== thisAge).join(', ');
+    return {
+      chapterId: '4b-ch13',
+      type: 'mcq',
+      fingerprint: `4b13-age-${nextAge}`,
+      badge: 'GHPS HKAT 年齡因數應用題',
+      prompt: `Sam is <strong>${thisAge} years old</strong> this year. <strong>Next year</strong>, Mag's age will be a <strong>factor</strong> of Sam's age. We know that they were <strong>not born in the same year</strong>. List all possible values of Mag's age next year.`,
+      options: U.uniqueOptions(correctStr, [wrong1, wrong2, wrong3]),
+      answer: correctStr,
+      explainEn: `Step 1: Next year, Sam will be ${thisAge} + 1 = <strong>${nextAge}</strong> years old.<br>Step 2: All factors of ${nextAge} are: ${allF.join(', ')}.<br>Step 3: They were NOT born in the same year, so Mag cannot be ${nextAge} years old!<br>Answer: <strong>${correctStr}</strong>.`,
+      explainZh: `呢題有兩個陷阱！<br>步驟 1：<strong>下年 (Next year)</strong> Sam 係 ${thisAge} + 1 = <strong>${nextAge} 歲</strong>。<br>步驟 2：${nextAge} 嘅因數有 ${allF.join(', ')}。<br>步驟 3：題目話佢哋<strong>唔係同年出世</strong>，所以唔可以係 ${nextAge} 歲！<br>答案：<strong>${correctStr}</strong>。`
+    };
   };
 
   // --------------------------------------------------------------------------
-  // 4B Chapter 14: Prime Numbers & Composite Numbers (up to 100)
+  // 4B Chapter 14: Prime Numbers, Composite Numbers & Prime Factors (GHPS WS 6.5 & 6.6)
   // --------------------------------------------------------------------------
   window.Generators['4b-ch14'] = function () {
-    const subtype = U.randInt(1, 3);
+    const subtype = U.randInt(1, 6);
 
     if (subtype === 1) {
       // Determine if a number (up to 100) is Prime, Composite, or Neither (include 1, 2, and tricky composites like 51, 57, 87, 91!)
@@ -237,31 +425,96 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 3: Conceptual facts about prime/composite numbers
-    const facts = [
-      { q: 'What is the <strong>smallest prime number</strong>?', ans: 2, en: '2 is the smallest prime number (and the only even prime number). Remember: 1 is NOT prime!', zh: '最小嘅質數係 <strong>2</strong>（而且係唯一嘅雙數質數）。記住 1 唔係質數呀！' },
-      { q: 'What is the <strong>smallest composite number</strong>?', ans: 4, en: '1 is neither, 2 and 3 are prime, so <strong>4</strong> (factors: 1, 2, 4) is the smallest composite number!', zh: '1 既非質數亦非合成數，2 同 3 係質數，所以最小嘅合成數係 <strong>4</strong>！' },
-      { q: 'What is the <strong>largest 2-digit prime number</strong>?', ans: 97, en: '99 (÷3), 98 (÷2), and <strong>97</strong> has only factors 1 and 97. So 97 is the largest 2-digit prime number!', zh: '99 可以被 3 整除，98 可以被 2 整除，<strong>97</strong> 係最大嘅兩位質數！' },
-      { q: 'What is the <strong>only even prime number</strong>?', ans: 2, en: 'Every other even number is divisible by 2, so <strong>2</strong> is the only even prime number.', zh: '其他所有雙數都可以被 2 整除，所以 <strong>2</strong> 係唯一一個雙數質數！' }
-    ];
-    const f = U.pick(facts);
+    if (subtype === 3) {
+      // Conceptual facts about prime/composite numbers (including GHPS WS 6.5 Challenge!)
+      const facts = [
+        { q: 'What is the <strong>smallest prime number</strong>?', ans: 2, en: '2 is the smallest prime number (and the only even prime number). Remember: 1 is NOT prime!', zh: '最小嘅質數係 <strong>2</strong>（而且係唯一嘅雙數質數）。記住 1 唔係質數呀！' },
+        { q: 'What is the <strong>smallest composite number</strong>?', ans: 4, en: '1 is neither, 2 and 3 are prime, so <strong>4</strong> (factors: 1, 2, 4) is the smallest composite number!', zh: '1 既非質數亦非合成數，2 同 3 係質數，所以最小嘅合成數係 <strong>4</strong>！' },
+        { q: 'What is the <strong>largest 2-digit prime number</strong>?', ans: 97, en: '99 (÷3), 98 (÷2), and <strong>97</strong> has only factors 1 and 97. So 97 is the largest 2-digit prime number!', zh: '99 可以被 3 整除，98 可以被 2 整除，<strong>97</strong> 係最大嘅兩位質數！' },
+        { q: 'What is the <strong>sum</strong> of the <strong>largest 2-digit composite number</strong> and the <strong>smallest 2-digit prime number</strong>?', ans: 110, en: 'Largest 2-digit composite number = <strong>99</strong>. Smallest 2-digit prime number = <strong>11</strong>.<br>Sum = 99 + 11 = <strong>110</strong>!', zh: '最大兩位合成數係 <strong>99</strong>，最小兩位質數係 <strong>11</strong>。<br>總和 = 99 + 11 = <strong>110</strong>！' },
+        { q: 'What is the <strong>difference</strong> between the <strong>largest 2-digit prime number</strong> and the <strong>smallest 2-digit composite number</strong>?', ans: 87, en: 'Largest 2-digit prime = <strong>97</strong>. Smallest 2-digit composite = <strong>10</strong>.<br>Difference = 97 − 10 = <strong>87</strong>!', zh: '最大兩位質數係 <strong>97</strong>，最小兩位合成數係 <strong>10</strong>。<br>相差 = 97 − 10 = <strong>87</strong>！' }
+      ];
+      const f = U.pick(facts);
+      return {
+        chapterId: '4b-ch14',
+        type: 'number',
+        fingerprint: `4b14-fact-${f.ans}-${f.q.length}`,
+        badge: 'GHPS WS 6.5 質數挑戰',
+        prompt: f.q,
+        answer: f.ans,
+        explainEn: f.en,
+        explainZh: f.zh
+      };
+    }
+
+    if (subtype === 4) {
+      // GHPS WS 6.6 A: Express a number as a product of its prime factors!
+      const bank = [
+        { n: 24, ans: '2 × 2 × 2 × 3', wrong: ['2 × 3 × 4', '2 × 2 × 6', '3 × 8'] },
+        { n: 36, ans: '2 × 2 × 3 × 3', wrong: ['4 × 9', '2 × 2 × 9', '2 × 3 × 6'] },
+        { n: 45, ans: '3 × 3 × 5', wrong: ['5 × 9', '3 × 15', '2 × 3 × 5'] },
+        { n: 60, ans: '2 × 2 × 3 × 5', wrong: ['4 × 3 × 5', '2 × 5 × 6', '2 × 3 × 10'] },
+        { n: 66, ans: '2 × 3 × 11', wrong: ['6 × 11', '2 × 33', '2 × 3 × 7'] },
+        { n: 84, ans: '2 × 2 × 3 × 7', wrong: ['4 × 3 × 7', '2 × 6 × 7', '2 × 2 × 21'] },
+        { n: 90, ans: '2 × 3 × 3 × 5', wrong: ['2 × 5 × 9', '3 × 3 × 10', '2 × 3 × 15'] }
+      ];
+      const item = U.pick(bank);
+      return {
+        chapterId: '4b-ch14',
+        type: 'mcq',
+        fingerprint: `4b14-pf-${item.n}`,
+        badge: 'GHPS WS 6.6 質因數連乘式',
+        prompt: `Express <strong>${item.n}</strong> as a <strong>product of its prime factors</strong>:`,
+        options: U.shuffle([item.ans, ...item.wrong]),
+        answer: item.ans,
+        explainEn: `Every factor in the product MUST be a <strong>prime number</strong> (2, 3, 5, 7, 11...)!<br>Using short division on ${item.n}: <strong>${item.n} = ${item.ans}</strong>.`,
+        explainZh: `記住寫成<strong>質因數連乘式</strong>時，每一個數字都必須係<strong>質數</strong>（唔可以有 4, 6, 9, 10 等合成數）！<br>所以 <strong>${item.n} = ${item.ans}</strong>。`
+      };
+    }
+
+    if (subtype === 5) {
+      // GHPS WS 6.6 B & C: Find ALL prime factors of N! (Multi-select)
+      const bank = [
+        { n: 18, pf: ['2', '3'], pool: ['1', '2', '3', '6', '9', '18'] },
+        { n: 30, pf: ['2', '3', '5'], pool: ['1', '2', '3', '5', '6', '15'] },
+        { n: 42, pf: ['2', '3', '7'], pool: ['1', '2', '3', '6', '7', '14'] },
+        { n: 64, pf: ['2'], pool: ['1', '2', '4', '8', '16', '32'] },
+        { n: 50, pf: ['2', '5'], pool: ['1', '2', '5', '10', '25', '50'] },
+        { n: 70, pf: ['2', '5', '7'], pool: ['1', '2', '5', '7', '10', '14'] }
+      ];
+      const item = U.pick(bank);
+      return {
+        chapterId: '4b-ch14',
+        type: 'multiselect',
+        fingerprint: `4b14-allpf-${item.n}`,
+        badge: 'GHPS WS 6.6 找出所有質因數',
+        prompt: `Select <strong>ALL prime factors</strong> of <strong>${item.n}</strong>:`,
+        options: U.shuffle(item.pool),
+        answer: item.pf,
+        explainEn: `All factors of ${item.n} are: ${U.getFactors(item.n).join(', ')}.<br>Among them, the <strong>prime numbers</strong> (remember: 1 is NOT prime!) are: <strong>${item.pf.join(', ')}</strong>.`,
+        explainZh: `先搵出 ${item.n} 嘅因數：${U.getFactors(item.n).join(', ')}。<br>再揀出入面嘅<strong>質數</strong>（記住 1 唔係質數！）：<strong>${item.pf.join(', ')}</strong>。`
+      };
+    }
+
+    // Subtype 6: GHPS WS 6.5 Challenge 1 — "The product of two prime numbers must be a..."
     return {
       chapterId: '4b-ch14',
-      type: 'number',
-      fingerprint: `4b14-fact-${f.ans}-${f.q.length}`,
-      badge: 'Prime Facts 質數小知識',
-      prompt: f.q,
-      answer: f.ans,
-      explainEn: f.en,
-      explainZh: f.zh
+      type: 'mcq',
+      fingerprint: `4b14-prod-two-primes`,
+      badge: 'GHPS WS 6.5 挑戰題',
+      prompt: `The <strong>product of two prime numbers</strong> (e.g. 2 × 3, or 3 × 5) must be a:`,
+      options: ['Composite number', 'Prime number', 'Neither prime nor composite'],
+      answer: 'Composite number',
+      explainEn: `If you multiply two prime numbers p and q, the product (p × q) has at least 3 factors: 1, p, q, and (p × q).<br>So it MUST be a <strong>Composite number</strong>!`,
+      explainZh: `兩個質數相乘（例如 2 × 3 = 6、5 × 5 = 25），結果除咗 1 同佢自己，仲可以被嗰兩個質數整除，所以一定係<strong>合成數 (Composite number)</strong>！`
     };
   };
 
   // --------------------------------------------------------------------------
-  // 4B Chapter 15: Common Factors & H.C.F.
+  // 4B Chapter 15: Common Factors & H.C.F. (Upgraded with GHPS Timed Practice 7!)
   // --------------------------------------------------------------------------
   window.Generators['4b-ch15'] = function () {
-    const subtype = U.randInt(1, 3);
+    const subtype = U.randInt(1, 7);
 
     if (subtype === 1) {
       // Find H.C.F. of 2 numbers (by listing / short division)
@@ -291,54 +544,136 @@ window.Generators = window.Generators || {};
     }
 
     if (subtype === 2) {
-      // Find H.C.F. of 3 numbers
-      const h = U.pick([3, 4, 5, 6, 8, 12]);
-      const mults = U.pick([[2, 3, 4], [2, 3, 5], [3, 4, 5], [2, 4, 5], [1, 2, 3]]);
+      // Find H.C.F. of 3 numbers (including GHPS Timed Practice 7 Q3 scale: 48, 72, 144!)
+      const h = U.pick([4, 6, 8, 12, 16, 18, 24]);
+      const mults = U.pick([[2, 3, 6], [2, 3, 4], [2, 3, 5], [3, 4, 5], [2, 4, 5], [3, 5, 7]]);
       const nums = mults.map(m => h * m);
       const sdHtml = U.renderShortDivisionHTML(nums, 'hcf');
       return {
         chapterId: '4b-ch15',
         type: 'number',
         fingerprint: `4b15-hcf3-${nums.join('-')}`,
-        badge: 'H.C.F. of 3 Numbers 三個數的H.C.F.',
+        badge: 'GHPS TP7 三個數的H.C.F.',
         prompt: `Find the <strong>H.C.F.</strong> of <strong>${nums[0]}</strong>, <strong>${nums[1]}</strong> and <strong>${nums[2]}</strong>:`,
         answer: h,
-        explainEn: `Divide ALL 3 numbers by their common prime factors:${sdHtml}`,
-        explainZh: `搵三個數嘅 H.C.F. 時，一定要<strong>三個數同時整除</strong>先可以除落去：${sdHtml}`
+        explainEn: `Divide ALL 3 numbers by their common prime factors, then carefully multiply all the left divisors:${sdHtml}`,
+        explainZh: `搵三個數嘅 H.C.F. 時，一定要<strong>三個數同時整除</strong>先可以除落去，最後小心乘埋左邊所有除數（唔好乘錯呀！）：${sdHtml}`
       };
     }
 
-    // Subtype 3: Common factors of 2 numbers (multi-select)
-    const h = U.pick([12, 16, 18, 20, 24]);
-    const a = h * 2;
-    const b = h * 3;
-    const cf = U.getFactors(h);
-    const pickedCF = U.shuffle(cf).slice(0, 4);
-    const wrong = [];
-    const used = new Set(cf);
-    while (wrong.length < 2) {
-      const w = U.randInt(2, h + 6);
-      if (!used.has(w)) { used.add(w); wrong.push(w); }
+    if (subtype === 3) {
+      // Common factors of 2 numbers (multi-select)
+      const h = U.pick([12, 16, 18, 20, 24]);
+      const a = h * 2;
+      const b = h * 3;
+      const cf = U.getFactors(h);
+      const pickedCF = U.shuffle(cf).slice(0, 4);
+      const wrong = [];
+      const used = new Set(cf);
+      while (wrong.length < 2) {
+        const w = U.randInt(2, h + 6);
+        if (!used.has(w)) { used.add(w); wrong.push(w); }
+      }
+      const choices = U.shuffle(pickedCF.concat(wrong)).map(String);
+      return {
+        chapterId: '4b-ch15',
+        type: 'multiselect',
+        fingerprint: `4b15-cf-${a}-${b}-${choices.join('-')}`,
+        badge: 'Common Factors 公因數',
+        prompt: `Select <strong>ALL</strong> numbers below that are <strong>common factors</strong> of <strong>${a}</strong> and <strong>${b}</strong>:`,
+        options: choices,
+        answer: pickedCF.map(String),
+        explainEn: `First find the H.C.F. of ${a} and ${b}, which is <strong>${h}</strong>.<br>All common factors are simply the factors of ${h}: <strong>${cf.join(', ')}</strong>.`,
+        explainZh: `小貼士：搵到最大公因數 (${h}) 之後，${h} 嘅所有因數就係佢哋嘅全部公因數：<strong>${cf.join(', ')}</strong>！`
+      };
     }
-    const choices = U.shuffle(pickedCF.concat(wrong)).map(String);
+
+    if (subtype === 4) {
+      // GHPS Timed Practice 7 Q5: Reverse H.C.F. multi-select!
+      // "The H.C.F. of two numbers is H. If one number is A, what is/are the other number(s)?"
+      const bank = [
+        { h: 8, a: 48, good: ['40', '104'], bad: ['20', '30'], why: '48 = 8 × 6. The other number must be a multiple of 8 whose quotient with 8 shares NO common factor with 6: 40 (8×5 ✓) and 104 (8×13 ✓).' },
+        { h: 6, a: 36, good: ['30', '42'], bad: ['18', '20'], why: '36 = 6 × 6. Check H.C.F.: H.C.F.(36, 30)=6 ✓, H.C.F.(36, 42)=6 ✓, while H.C.F.(36, 18)=18 ✗ and 20 is not divisible by 6.' },
+        { h: 12, a: 36, good: ['24', '60'], bad: ['18', '72'], why: 'H.C.F.(36, 24)=12 ✓ and H.C.F.(36, 60)=12 ✓. Meanwhile H.C.F.(36, 72)=36 ✗ and 18 is not a multiple of 12.' },
+        { h: 9, a: 27, good: ['18', '45'], bad: ['12', '54'], why: 'H.C.F.(27, 18)=9 ✓ and H.C.F.(27, 45)=9 ✓. Meanwhile H.C.F.(27, 54)=27 ✗ and 12 is not a multiple of 9.' }
+      ];
+      const item = U.pick(bank);
+      return {
+        chapterId: '4b-ch15',
+        type: 'multiselect',
+        fingerprint: `4b15-revhcf-${item.h}-${item.a}`,
+        badge: 'GHPS TP7 必考逆向題',
+        prompt: `The <strong>H.C.F.</strong> of two numbers is <strong>${item.h}</strong>. If one number is <strong>${item.a}</strong>, what is/are the other number(s)? (You may choose more than one answer.)`,
+        options: U.shuffle(item.good.concat(item.bad)),
+        answer: item.good,
+        explainEn: `Check each option carefully:<br>${item.why}`,
+        explainZh: `呢類題目有兩個條件要逐個選項檢查：<br>1️⃣ 另一個數必須係 <strong>${item.h} 嘅倍數</strong>；<br>2️⃣ 佢同 ${item.a} 嘅 H.C.F. 必須剛好等於 <strong>${item.h}</strong>（唔可以大過 ${item.h}！）。<br>符合條件嘅答案係：<strong>${item.good.join(' 及 ')}</strong>！`
+      };
+    }
+
+    if (subtype === 5) {
+      // GHPS Timed Practice 7 Q6: Conceptual H.C.F. Theorem!
+      return {
+        chapterId: '4b-ch15',
+        type: 'mcq',
+        fingerprint: `4b15-theorem-P`,
+        badge: 'GHPS TP7 必考概念題',
+        prompt: `The <strong>H.C.F. of X and Y is P</strong>. Which of the following is <strong>CORRECT</strong>?`,
+        options: U.shuffle([
+          'The factors of P are exactly the same as the common factors of X and Y.',
+          'X, Y and P have exactly the same set of factors.',
+          'The multiples of P are exactly the same as the common factors of X and Y.',
+          'All the common factors of X and Y are completely different from the factors of P.'
+        ]),
+        answer: 'The factors of P are exactly the same as the common factors of X and Y.',
+        explainEn: `Example: Let X = 12, Y = 18, then H.C.F. P = 6.<br>Common factors of 12 & 18: {1, 2, 3, 6}. Factors of 6: {1, 2, 3, 6} — <strong>exactly the same</strong>!`,
+        explainZh: `用實際數字試一次就最清楚！假設 X = 12、Y = 18，咁 H.C.F. P = 6。<br>12 同 18 嘅公因數係 1, 2, 3, 6；而 6 嘅因數亦係 1, 2, 3, 6 — <strong>完全一樣</strong>！<br>（口訣：<strong>H.C.F. 嘅所有因數 = 所有公因數</strong>！）`
+      };
+    }
+
+    if (subtype === 6) {
+      // GHPS Timed Practice 7 Q9: Packing 3 fruits into maximum cartons!
+      const h = U.pick([12, 16, 18, 24]);
+      const [m1, m2, m3] = U.pick([[3, 5, 7], [2, 3, 5], [3, 4, 5], [2, 5, 7]]);
+      const o = h * m1, a = h * m2, p = h * m3;
+      const askPerCarton = Math.random() < 0.4;
+      const sdHtml = U.renderShortDivisionHTML([o, a, p], 'hcf');
+      return {
+        chapterId: '4b-ch15',
+        type: 'number',
+        unit: askPerCarton ? 'oranges per carton' : 'cartons',
+        fingerprint: `4b15-fruit-${o}-${a}-${p}-${askPerCarton}`,
+        badge: 'GHPS TP7 H.C.F. 應用題',
+        prompt: `A farmer has <strong>${o} oranges</strong>, <strong>${a} apples</strong> and <strong>${p} pears</strong>. He divides all of them equally into cartons, each with the same number of oranges, apples and pears respectively.<br>${askPerCarton ? 'When packing the <strong>maximum</strong> number of cartons, how many <strong>oranges</strong> are in each carton?' : 'At most how many <strong>cartons</strong> can be packed?'}`,
+        answer: askPerCarton ? m1 : h,
+        explainEn: `Keyword: "divides equally" & "<strong>at most</strong>" → find the <strong>H.C.F.</strong>!${sdHtml}${askPerCarton ? `Each carton has ${o} ÷ ${h} = <strong>${m1} oranges</strong> (also ${m2} apples and ${m3} pears — look at the bottom row of short division!).` : `So at most <strong>${h} cartons</strong> can be packed.`}`,
+        explainZh: `見到「平均分 (divides equally)」同「最多 (at most)」→ 用 <strong>H.C.F.</strong>！${sdHtml}${askPerCarton ? `每箱橙嘅數量 = ${o} ÷ ${h} = <strong>${m1} 個</strong>（短除法底行第一個數就係啦！）。` : `所以最多可以裝成 <strong>${h} 箱</strong>。`}`
+      };
+    }
+
+    // Subtype 7: GHPS Timed Practice 7 Q10: Cutting rectangular cardboard into largest equal squares!
+    const h = U.pick([6, 8, 9, 12, 15, 18]);
+    const [m1, m2] = U.pick([[2, 3], [3, 4], [3, 5], [2, 5], [4, 5]]);
+    const w = h * m1, l = h * m2;
+    const sdHtml = U.renderShortDivisionHTML([w, l], 'hcf');
     return {
       chapterId: '4b-ch15',
-      type: 'multiselect',
-      fingerprint: `4b15-cf-${a}-${b}-${choices.join('-')}`,
-      badge: 'Common Factors 公因數',
-      prompt: `Select <strong>ALL</strong> numbers below that are <strong>common factors</strong> of <strong>${a}</strong> and <strong>${b}</strong>:`,
-      options: choices,
-      answer: pickedCF.map(String),
-      explainEn: `First find the H.C.F. of ${a} and ${b}, which is <strong>${h}</strong>.<br>All common factors are simply the factors of ${h}: <strong>${cf.join(', ')}</strong>.`,
-      explainZh: `小貼士：搵到最大公因數 (${h}) 之後，${h} 嘅所有因數就係佢哋嘅全部公因數：<strong>${cf.join(', ')}</strong>！`
+      type: 'number',
+      unit: 'cm',
+      fingerprint: `4b15-cardboard-${w}-${l}`,
+      badge: 'GHPS TP7 正方形切割應用題',
+      prompt: `A rectangular cardboard is <strong>${l} cm long</strong> and <strong>${w} cm wide</strong>. It is divided into <strong>squares of the same size</strong> with no cardboard left. At most how many cm long is a side of each square?`,
+      answer: h,
+      explainEn: `The side of each square must divide both ${l} and ${w} evenly, and we want the largest ("at most") → find the <strong>H.C.F.</strong> of ${w} and ${l}!${sdHtml}So each square has a side of at most <strong>${h} cm</strong>.`,
+      explainZh: `正方形嘅邊長必須同時整除長 (${l} cm) 同闊 (${w} cm)，而且要求「最長 (at most)」→ 搵 <strong>H.C.F.</strong>！${sdHtml}所以每個正方形邊長最長係 <strong>${h} cm</strong>。`
     };
   };
 
   // --------------------------------------------------------------------------
-  // 4B Chapter 16: Common Multiples & L.C.M.
+  // 4B Chapter 16: Common Multiples & L.C.M. (Upgraded with GHPS Timed Practice 7!)
   // --------------------------------------------------------------------------
   window.Generators['4b-ch16'] = function () {
-    const subtype = U.randInt(1, 3);
+    const subtype = U.randInt(1, 6);
 
     if (subtype === 1) {
       // Find L.C.M. of 2 numbers
@@ -385,22 +720,84 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 3: L.C.M. of 3 numbers
-    const triples = [
-      [4, 6, 8], [6, 8, 12], [4, 6, 9], [5, 10, 15], [6, 9, 12], [8, 12, 16], [3, 4, 6], [6, 10, 15]
-    ];
-    const nums = U.pick(triples);
-    const ans = U.lcmList(nums);
-    const sdHtml = U.renderShortDivisionHTML(nums, 'lcm');
+    if (subtype === 3) {
+      // L.C.M. of 3 numbers
+      const triples = [
+        [4, 6, 8], [6, 8, 12], [4, 6, 9], [5, 10, 15], [6, 9, 12], [8, 12, 16], [3, 4, 6], [6, 10, 15]
+      ];
+      const nums = U.pick(triples);
+      const ans = U.lcmList(nums);
+      const sdHtml = U.renderShortDivisionHTML(nums, 'lcm');
+      return {
+        chapterId: '4b-ch16',
+        type: 'number',
+        fingerprint: `4b16-lcm3-${nums.join('-')}`,
+        badge: 'L.C.M. of 3 Numbers 三個數的L.C.M.',
+        prompt: `Find the <strong>L.C.M.</strong> of <strong>${nums[0]}</strong>, <strong>${nums[1]}</strong> and <strong>${nums[2]}</strong>:`,
+        answer: ans,
+        explainEn: `For 3-number L.C.M., keep dividing as long as <strong>at least 2 numbers</strong> share a prime factor, then multiply all left & bottom numbers:${sdHtml}`,
+        explainZh: `三個數嘅 L.C.M. 短除法：只要有<strong>任何兩個數</strong>可以被同一個質數整除，就可以繼續除（除唔到嘅數照抄落去），最後乘晒「L」字形：${sdHtml}`
+      };
+    }
+
+    if (subtype === 4) {
+      // GHPS Timed Practice 7 Q7: Reverse L.C.M.!
+      // "The L.C.M. of two numbers is 60. One number is 15. Which of the following could be the other number?"
+      const bank = [
+        { L: 60, a: 15, ans: 20, bad: [30, 10, 45] },
+        { L: 48, a: 16, ans: 12, bad: [8, 24, 32] },
+        { L: 72, a: 18, ans: 24, bad: [36, 9, 12] },
+        { L: 90, a: 15, ans: 18, bad: [30, 45, 20] },
+        { L: 40, a: 8, ans: 20, bad: [16, 12, 4] }
+      ];
+      const item = U.pick(bank);
+      return {
+        chapterId: '4b-ch16',
+        type: 'mcq',
+        fingerprint: `4b16-revlcm-${item.L}-${item.a}`,
+        badge: 'GHPS TP7 必考逆向題',
+        prompt: `The <strong>L.C.M.</strong> of two numbers is <strong>${item.L}</strong>. One of the numbers is <strong>${item.a}</strong>. Which of the following could be the <strong>other number</strong>?`,
+        options: U.uniqueOptions(item.ans, item.bad),
+        answer: String(item.ans),
+        explainEn: `Check the L.C.M. of ${item.a} with each choice:<br>• L.C.M.(${item.a}, <strong>${item.ans}</strong>) = <strong>${item.L}</strong> ✓<br>• Beware of traps like ${item.bad[0]}: L.C.M.(${item.a}, ${item.bad[0]}) = ${U.lcm(item.a, item.bad[0])} ≠ ${item.L}!`,
+        explainZh: `逐個選項驗算一次 L.C.M.！<br>• ${item.a} 同 <strong>${item.ans}</strong> 嘅 L.C.M. = <strong>${item.L}</strong> ✓<br>• 小心陷阱：${item.a} 同 ${item.bad[0]} 嘅 L.C.M. 係 ${U.lcm(item.a, item.bad[0])}，唔係 ${item.L} 呀！`
+      };
+    }
+
+    if (subtype === 5) {
+      // GHPS Timed Practice 7 Q8: Cutting a rope into pieces of X cm or Y cm with none left!
+      const pairs = [[30, 45], [20, 30], [18, 24], [15, 25], [24, 36], [12, 18], [16, 24]];
+      const [a, b] = U.pick(pairs);
+      const ans = U.lcm(a, b);
+      const sdHtml = U.renderShortDivisionHTML([a, b], 'lcm');
+      return {
+        chapterId: '4b-ch16',
+        type: 'number',
+        unit: 'cm',
+        fingerprint: `4b16-rope-${a}-${b}`,
+        badge: 'GHPS TP7 L.C.M. 應用題',
+        prompt: `A rope can be cut into pieces of lengths <strong>${a} cm</strong> or <strong>${b} cm</strong> without any rope left. The rope is <strong>at least</strong> how many cm long?`,
+        answer: ans,
+        explainEn: `The rope length must be a multiple of both ${a} and ${b}, and we want the smallest ("<strong>at least</strong>") → find the <strong>L.C.M.</strong>!${sdHtml}So the rope is at least <strong>${ans} cm</strong> long.`,
+        explainZh: `條繩要同時可以被 ${a} cm 同 ${b} cm 剪完無剩，即係要搵公倍數；題目問「最少 (at least)」→ 搵 <strong>L.C.M.</strong>！${sdHtml}所以條繩最少長 <strong>${ans} cm</strong>。`
+      };
+    }
+
+    // Subtype 6: GHPS Timed Practice 7 Q11: Packing eggs into boxes of X or Y with none left!
+    const pairs = [[15, 18], [12, 16], [10, 14], [12, 15], [14, 21], [16, 20], [18, 24]];
+    const [a, b] = U.pick(pairs);
+    const ans = U.lcm(a, b);
+    const sdHtml = U.renderShortDivisionHTML([a, b], 'lcm');
     return {
       chapterId: '4b-ch16',
       type: 'number',
-      fingerprint: `4b16-lcm3-${nums.join('-')}`,
-      badge: 'L.C.M. of 3 Numbers 三個數的L.C.M.',
-      prompt: `Find the <strong>L.C.M.</strong> of <strong>${nums[0]}</strong>, <strong>${nums[1]}</strong> and <strong>${nums[2]}</strong>:`,
+      unit: 'eggs',
+      fingerprint: `4b16-eggs-${a}-${b}`,
+      badge: 'GHPS TP7 L.C.M. 應用題',
+      prompt: `A farm produced some eggs today. If every <strong>${a} eggs</strong> were packed into a box, no eggs were left. If every <strong>${b} eggs</strong> were packed into a box, no eggs were left too. The farm produced <strong>at least</strong> how many eggs today?`,
       answer: ans,
-      explainEn: `For 3-number L.C.M., keep dividing as long as <strong>at least 2 numbers</strong> share a prime factor, then multiply all left & bottom numbers:${sdHtml}`,
-      explainZh: `三個數嘅 L.C.M. 短除法：只要有<strong>任何兩個數</strong>可以被同一個質數整除，就可以繼續除（除唔到嘅數照抄落去），最後乘晒「L」字形：${sdHtml}`
+      explainEn: `The number of eggs is a common multiple of ${a} and ${b}. Since the question asks for "<strong>at least</strong>", find the <strong>L.C.M.</strong>!${sdHtml}So the farm produced at least <strong>${ans} eggs</strong>.`,
+      explainZh: `雞蛋總數要同時係 ${a} 同 ${b} 嘅倍數，而題目問「最少 (at least)」→ 搵 <strong>L.C.M.</strong>！${sdHtml}所以農場今日最少生產咗 <strong>${ans}</strong> 隻蛋。`
     };
   };
 

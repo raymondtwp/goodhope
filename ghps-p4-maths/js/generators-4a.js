@@ -228,7 +228,7 @@ window.Generators = window.Generators || {};
   // 4A Chapter 1: Properties of Multiplication (Distributive Property)
   // --------------------------------------------------------------------------
   window.Generators['4a-ch1'] = function () {
-    const subtype = U.randInt(1, 4);
+    const subtype = U.randInt(1, 6);
 
     if (subtype === 1) {
       // Factoring out common multiplier: a × b + a × c = a × (b + c)
@@ -303,34 +303,77 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 4: Fill in the missing number in a distributive equation (MCQ)
-    const a = U.randInt(6, 19);
-    const b = U.randInt(11, 29);
-    const c = U.randInt(4, 18);
-    const isPlus = Math.random() < 0.6;
-    const sign = isPlus ? '+' : '−';
-    const bigB = isPlus ? b : b + c;
-    const ans = a;
-    const opts = U.uniqueOptions(ans, [bigB, c, bigB + c, a + 1, a * 2]);
+    if (subtype === 4) {
+      // Fill in the missing number in a distributive equation (MCQ)
+      const a = U.randInt(6, 19);
+      const b = U.randInt(11, 29);
+      const c = U.randInt(4, 18);
+      const isPlus = Math.random() < 0.6;
+      const sign = isPlus ? '+' : '−';
+      const bigB = isPlus ? b : b + c;
+      const ans = a;
+      const opts = U.uniqueOptions(ans, [bigB, c, bigB + c, a + 1, a * 2]);
+      return {
+        chapterId: '4a-ch1',
+        type: 'mcq',
+        fingerprint: `4a1-fill-${a}-${bigB}-${c}-${sign}`,
+        badge: 'Equation Match 等式配對',
+        prompt: `Which number should be put in the box [ ? ] so that both sides are equal?`,
+        mathDisplay: `${a} × (${bigB} ${sign} ${c}) = [ ? ] × ${bigB} ${sign} ${a} × ${c}`,
+        options: opts,
+        answer: String(ans),
+        explainEn: `By the distributive property: <strong>a × (b ${sign} c) = a × b ${sign} a × c</strong>.<br>Here, ${a} is multiplied by both ${bigB} and ${c}, so [ ? ] = <strong>${ans}</strong>.`,
+        explainZh: `根據乘法分配性質：<strong>a × (b ${sign} c) = a × b ${sign} a × c</strong>。<br>括號外面嘅 ${a} 要分別乘入去 ${bigB} 同 ${c}，所以 [ ? ] = <strong>${ans}</strong>。`
+      };
+    }
+
+    if (subtype === 5) {
+      // GHPS Timed Practice 1 style: Algebraic letters! If (28 + 61) × A = 61 × A + A × B, then B = ?
+      const x = U.randInt(14, 49);
+      let y = U.randInt(51, 89);
+      while (y === x) y = U.randInt(51, 89);
+      const isPlus = Math.random() < 0.7;
+      const sign = isPlus ? '+' : '−';
+      const bigX = isPlus ? x : y;
+      const smallY = isPlus ? y : x;
+      return {
+        chapterId: '4a-ch1',
+        type: 'number',
+        fingerprint: `4a1-alg-${bigX}-${smallY}-${sign}`,
+        badge: 'GHPS Style 德望校本題',
+        prompt: `Find the value of <strong>B</strong> using the distributive property of multiplication:`,
+        mathDisplay: isPlus
+          ? `If (${bigX} + ${smallY}) × A = ${smallY} × A + A × B, then B = ?`
+          : `If (${bigX} − ${smallY}) × A = ${bigX} × A − A × B, then B = ?`,
+        answer: isPlus ? bigX : smallY,
+        explainEn: `By the distributive property:<br>(${bigX} ${sign} ${smallY}) × A = ${bigX} × A ${sign} ${smallY} × A.<br>Comparing both sides, <strong>B = ${isPlus ? bigX : smallY}</strong>!`,
+        explainZh: `用乘法分配性質展開左邊：<br>(${bigX} ${sign} ${smallY}) × A = ${bigX} × A ${sign} ${smallY} × A。<br>對比左右兩邊（記住 A × B = B × A），所以 <strong>B = ${isPlus ? bigX : smallY}</strong>！`
+      };
+    }
+
+    // Subtype 6: GHPS Timed Practice 1 Q1 style: 1015 × 20 = 20 × (1000 + ?)
+    const base = U.pick([1000, 2000, 500, 100]);
+    const extra = U.randInt(6, 48);
+    const total = base + extra;
+    const mult = U.pick([15, 20, 25, 30, 40]);
     return {
       chapterId: '4a-ch1',
-      type: 'mcq',
-      fingerprint: `4a1-fill-${a}-${bigB}-${c}-${sign}`,
-      badge: 'Equation Match 等式配對',
-      prompt: `Which number should be put in the box [ ? ] so that both sides are equal?`,
-      mathDisplay: `${a} × (${bigB} ${sign} ${c}) = [ ? ] × ${bigB} ${sign} ${a} × ${c}`,
-      options: opts,
-      answer: String(ans),
-      explainEn: `By the distributive property: <strong>a × (b ${sign} c) = a × b ${sign} a × c</strong>.<br>Here, ${a} is multiplied by both ${bigB} and ${c}, so [ ? ] = <strong>${ans}</strong>.`,
-      explainZh: `根據乘法分配性質：<strong>a × (b ${sign} c) = a × b ${sign} a × c</strong>。<br>括號外面嘅 ${a} 要分別乘入去 ${bigB} 同 ${c}，所以 [ ? ] = <strong>${ans}</strong>。`
+      type: 'number',
+      fingerprint: `4a1-decomp-${total}-${mult}`,
+      badge: 'GHPS Style 德望校本題',
+      prompt: `Fill in the missing number so both sides are equal:`,
+      mathDisplay: `${total} × ${mult} = ${mult} × (${base} + [ ? ])`,
+      answer: extra,
+      explainEn: `Split ${total} into ${base} + <strong>${extra}</strong>:<br>${total} × ${mult} = ${mult} × (${base} + ${extra}). So [ ? ] = <strong>${extra}</strong>.`,
+      explainZh: `將 ${total} 拆開成 ${base} + <strong>${extra}</strong>，再利用乘法交換性質調位，所以 [ ? ] = <strong>${extra}</strong>。`
     };
   };
 
   // --------------------------------------------------------------------------
-  // 4A Chapter 2: Multiplication (2x2, 3x2, Commutative/Associative, Estimation)
+  // 4A Chapter 2: Multiplication (2x2, 3x2, Commutative/Associative, Estimation, Challenge)
   // --------------------------------------------------------------------------
   window.Generators['4a-ch2'] = function () {
-    const subtype = U.randInt(1, 4);
+    const subtype = U.randInt(1, 6);
 
     if (subtype === 1) {
       // 2-digit x 2-digit
@@ -403,24 +446,73 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 4: Estimation
-    const a = U.randInt(18, 88);
-    const b = U.randInt(112, 489);
-    const ra = Math.round(a / 10) * 10;
-    const rb = Math.round(b / 100) * 100;
-    const est = ra * rb;
-    const opts = U.uniqueOptions(est, [est + 1000, Math.max(1000, est - 1000), est * 10, Math.round(est / 10), (ra + 10) * rb]);
+    if (subtype === 4) {
+      // Estimation
+      const a = U.randInt(18, 88);
+      const b = U.randInt(112, 489);
+      const ra = Math.round(a / 10) * 10;
+      const rb = Math.round(b / 100) * 100;
+      const est = ra * rb;
+      const opts = U.uniqueOptions(est, [est + 1000, Math.max(1000, est - 1000), est * 10, Math.round(est / 10), (ra + 10) * rb]);
+      return {
+        chapterId: '4a-ch2',
+        type: 'mcq',
+        fingerprint: `4a2-est-${a}-${b}`,
+        badge: 'Estimation 估算',
+        prompt: `Which of the following is the BEST estimate for the product below?`,
+        mathDisplay: `${b} × ${a} ≈ ?`,
+        options: opts,
+        answer: String(est),
+        explainEn: `Round each number to its largest place value first:<br>Step 1: ${b} ≈ <strong>${rb}</strong> (nearest hundred)<br>Step 2: ${a} ≈ <strong>${ra}</strong> (nearest ten)<br>Step 3: ${rb} × ${ra} = <strong>${est}</strong>.`,
+        explainZh: `估算乘法時，先把每個數四捨五入到最高位：<br>步驟 1：${b} ≈ <strong>${rb}</strong><br>步驟 2：${a} ≈ <strong>${ra}</strong><br>步驟 3：${rb} × ${ra} = <strong>${est}</strong>。`
+      };
+    }
+
+    if (subtype === 5) {
+      // GHPS Timed Practice 1 Q5/Q6 style: Trailing zeros multiplication (e.g. 20 × 320 or 120 × 99)
+      const a = U.randInt(2, 9) * 10;
+      const b = U.randInt(12, 85) * 10;
+      const ans = a * b;
+      return {
+        chapterId: '4a-ch2',
+        type: 'number',
+        fingerprint: `4a2-zeros-${a}-${b}`,
+        badge: 'GHPS Style 尾數有零乘法',
+        prompt: `Calculate quickly:`,
+        mathDisplay: `${a} × ${b} = ?`,
+        answer: ans,
+        explainEn: `Step 1: Ignore the trailing zeros first: ${a / 10} × ${b / 10} = ${(a / 10) * (b / 10)}.<br>Step 2: Put back the <strong>2 zeros</strong> → <strong>${ans}</strong>.`,
+        explainZh: `先唔理後面嘅 0：${a / 10} × ${b / 10} = ${(a / 10) * (b / 10)}，再補返總共 <strong>2 個 0</strong>，所以係 <strong>${ans}</strong>！`,
+        diagnose: (u) => {
+          if (Number(u) === ans / 10) return '小心！兩個數加埋總共有 2 個「0」，你少補咗一個 0 呀！';
+          return null;
+        }
+      };
+    }
+
+    // Subtype 6: GHPS Timed Practice 1 Q11 Challenge — 4 digit cards -> Largest possible product!
+    const digits = U.shuffle([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4).sort((a, b) => b - a);
+    // digits = [d0, d1, d2, d3] in descending order
+    // Largest product of two 2-digit numbers is ALWAYS (d0*10 + d3) × (d1*10 + d2)!
+    const n1 = digits[0] * 10 + digits[3];
+    const n2 = digits[1] * 10 + digits[2];
+    const ans = n1 * n2;
+    const alt1 = (digits[0] * 10 + digits[2]) * (digits[1] * 10 + digits[3]);
+    const displayCards = U.shuffle(digits).map(d => `[ ${d} ]`).join('  ');
     return {
       chapterId: '4a-ch2',
-      type: 'mcq',
-      fingerprint: `4a2-est-${a}-${b}`,
-      badge: 'Estimation 估算',
-      prompt: `Which of the following is the BEST estimate for the product below?`,
-      mathDisplay: `${b} × ${a} ≈ ?`,
-      options: opts,
-      answer: String(est),
-      explainEn: `Round each number to its largest place value first:<br>Step 1: ${b} ≈ <strong>${rb}</strong> (nearest hundred)<br>Step 2: ${a} ≈ <strong>${ra}</strong> (nearest ten)<br>Step 3: ${rb} × ${ra} = <strong>${est}</strong>.`,
-      explainZh: `估算乘法時，先把每個數四捨五入到最高位：<br>步驟 1：${b} ≈ <strong>${rb}</strong><br>步驟 2：${a} ≈ <strong>${ra}</strong><br>步驟 3：${rb} × ${ra} = <strong>${est}</strong>。`
+      type: 'number',
+      fingerprint: `4a2-cards-${digits.join('')}`,
+      badge: 'GHPS Challenge 德望挑戰題',
+      prompt: `Use the 4 number cards below to form <strong>two 2-digit numbers</strong> (without repeating any card). What is the <strong>LARGEST possible product</strong>?`,
+      mathDisplay: displayCards,
+      answer: ans,
+      explainEn: `To get the <strong>largest product</strong>:<br>Step 1: Put the 2 largest digits (${digits[0]} and ${digits[1]}) in the <strong>tens places</strong>.<br>Step 2: Pair the smaller tens digit (${digits[1]}) with the larger remaining ones digit (${digits[2]}) so the two numbers are closer together!<br>Compare: ${n1} × ${n2} = <strong>${ans}</strong> vs ${digits[0]}${digits[2]} × ${digits[1]}${digits[3]} = ${alt1}.<br>So the largest product is <strong>${ans}</strong>!`,
+      explainZh: `求<strong>最大積</strong>嘅必勝口訣：<br>步驟 1：最大兩個數字（${digits[0]}、${digits[1]}）放十位。<br>步驟 2：要令兩個兩位數盡量接近，所以將較細嘅十位 (${digits[1]}) 配較大嘅個位 (${digits[2]})！<br>比較：${n1} × ${n2} = <strong>${ans}</strong>（大過 ${digits[0]}${digits[2]} × ${digits[1]}${digits[3]} = ${alt1}）。<br>答案：<strong>${ans}</strong>。`,
+      diagnose: (u) => {
+        if (Number(u) === alt1) return `好接近啦！你計咗 ${digits[0]}${digits[2]} × ${digits[1]}${digits[3]} = ${alt1}，但將兩個個位調轉變做 ${n1} × ${n2} = ${ans} 會更加大呀！(兩個數越接近，乘積越大！)`;
+        return null;
+      }
     };
   };
 
@@ -429,7 +521,7 @@ window.Generators = window.Generators || {};
   // --------------------------------------------------------------------------
   window.Generators['4a-ch3'] = function () {
     const name = U.pick(U.NAMES);
-    const subtype = U.randInt(1, 3);
+    const subtype = U.randInt(1, 5);
 
     if (subtype === 1) {
       // Pure multiplication word problem (2-digit x 2-digit or 3-digit x 2-digit)
@@ -477,24 +569,79 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 3: Mixed: Multiplication & Subtraction (change / remaining)
-    const price = U.randInt(14, 38);
-    const qty = U.randInt(11, 22);
-    const cost = price * qty;
-    const paid = Math.ceil((cost + 50) / 100) * 100;
-    const ans = paid - cost;
+    if (subtype === 3) {
+      // Mixed: Multiplication & Subtraction (change / remaining)
+      const price = U.randInt(14, 38);
+      const qty = U.randInt(11, 22);
+      const cost = price * qty;
+      const paid = Math.ceil((cost + 50) / 100) * 100;
+      const ans = paid - cost;
+      return {
+        chapterId: '4a-ch3',
+        type: 'number',
+        unit: 'dollars ($)',
+        fingerprint: `4a3-mixsub-${price}-${qty}-${paid}`,
+        badge: 'Mixed Operations 乘減混合應用題',
+        prompt: `Each art set costs <strong>$${price}</strong>. ${name}'s mum buys <strong>${qty}</strong> art sets for a class party and pays with <strong>$${paid}</strong>. How much change should she get back?`,
+        answer: ans,
+        explainEn: `Step 1: Total cost = $${price} × ${qty} = $${cost}<br>Step 2: Change = $${paid} − $${cost} = <strong>$${ans}</strong>.`,
+        explainZh: `計找續要先乘後減：<br>步驟 1：先計總共幾錢：$${price} × ${qty} = $${cost}<br>步驟 2：用付出嘅錢減去總價：$${paid} − $${cost} = <strong>$${ans}</strong>。`,
+        diagnose: (u) => {
+          if (Number(u) === cost) return `你計出嚟嘅 ${cost} 係「總價錢」，題目問嘅係「找返幾多錢 (change)」呀！要用 ${paid} − ${cost}！`;
+          return null;
+        }
+      };
+    }
+
+    if (subtype === 4) {
+      // GHPS Timed Practice 1 Q9 style: Leap year vs Common year savings!
+      const yearObj = U.pick([
+        { year: 2024, days: 366, isLeap: true },
+        { year: 2028, days: 366, isLeap: true },
+        { year: 2025, days: 365, isLeap: false },
+        { year: 2026, days: 365, isLeap: false }
+      ]);
+      const daily = U.randInt(14, 35);
+      const ans = daily * yearObj.days;
+      const wrongAns = daily * (yearObj.isLeap ? 365 : 366);
+      return {
+        chapterId: '4a-ch3',
+        type: 'number',
+        unit: 'dollars ($)',
+        fingerprint: `4a3-year-${yearObj.year}-${daily}`,
+        badge: 'GHPS Style 閏年／平年陷阱題',
+        prompt: `${name} saves <strong>$${daily}</strong> every day. How much does she save in the whole year <strong>${yearObj.year}</strong>?`,
+        answer: ans,
+        explainEn: `Step 1: Check whether ${yearObj.year} is a leap year! ${yearObj.year} ÷ 4 ${yearObj.isLeap ? 'has NO remainder → Leap year = <strong>366 days</strong>' : 'has a remainder → Common year = <strong>365 days</strong>'}.<br>Step 2: $${daily} × ${yearObj.days} = <strong>$${ans}</strong>.`,
+        explainZh: `小心年份陷阱！<br>步驟 1：檢查 ${yearObj.year} 係咪閏年：${yearObj.year} ${yearObj.isLeap ? '可以被 4 整除，係<strong>閏年（366 日）</strong>' : '唔可以被 4 整除，係<strong>平年（365 日）</strong>'}！<br>步驟 2：$${daily} × ${yearObj.days} = <strong>$${ans}</strong>。`,
+        diagnose: (u) => {
+          if (Number(u) === wrongAns) return yearObj.isLeap
+            ? `中咗閏年陷阱呀！${yearObj.year} 年可以被 4 整除，係閏年，有 <strong>366 日</strong>（唔係 365 日）！`
+            : `小心！${yearObj.year} 年唔係閏年，只係平年，有 <strong>365 日</strong>（唔係 366 日）！`;
+          return null;
+        }
+      };
+    }
+
+    // Subtype 5: GHPS Timed Practice 1 Q7 style: Extra info (Red Herring) distractor!
+    const pieces = U.randInt(16, 36);
+    const price = U.randInt(14, 32);
+    const boxes = U.randInt(15, 35);
+    const askPieces = Math.random() < 0.6;
+    const ans = askPieces ? pieces * boxes : price * boxes;
+    const wrongAns = askPieces ? price * boxes : pieces * boxes;
     return {
       chapterId: '4a-ch3',
       type: 'number',
-      unit: 'dollars ($)',
-      fingerprint: `4a3-mixsub-${price}-${qty}-${paid}`,
-      badge: 'Mixed Operations 乘減混合應用題',
-      prompt: `Each art set costs <strong>$${price}</strong>. ${name}'s mum buys <strong>${qty}</strong> art sets for a class party and pays with <strong>$${paid}</strong>. How much change should she get back?`,
+      unit: askPieces ? 'pieces' : 'dollars ($)',
+      fingerprint: `4a3-herring-${pieces}-${price}-${boxes}-${askPieces}`,
+      badge: 'GHPS Style 多餘資料應用題',
+      prompt: `A box of Fruit Sweets contains <strong>${pieces} pieces</strong> and costs <strong>$${price} per box</strong>. ${name}'s mum bought <strong>${boxes} boxes</strong>. ${askPieces ? 'How many <strong>pieces</strong> of fruit sweets did she buy?' : 'How much did she <strong>pay</strong> altogether?'}`,
       answer: ans,
-      explainEn: `Step 1: Total cost = $${price} × ${qty} = $${cost}<br>Step 2: Change = $${paid} − $${cost} = <strong>$${ans}</strong>.`,
-      explainZh: `計找續要先乘後減：<br>步驟 1：先計總共幾錢：$${price} × ${qty} = $${cost}<br>步驟 2：用付出嘅錢減去總價：$${paid} − $${cost} = <strong>$${ans}</strong>。`,
+      explainEn: `Read carefully what the question asks for (${askPieces ? 'pieces of sweets, NOT the price' : 'total cost in dollars, NOT the number of pieces'})!<br>${askPieces ? `${pieces} × ${boxes} = <strong>${ans} pieces</strong>.` : `$${price} × ${boxes} = <strong>$${ans}</strong>.`}`,
+      explainZh: `小心審題，唔好用到多餘資料！題目問嘅係「${askPieces ? '總共有幾多粒糖（pieces）' : '總共幾多錢（$）'}」，所以用 <strong>${askPieces ? `${pieces} × ${boxes}` : `$${price} × ${boxes}`} = ${ans}</strong>。`,
       diagnose: (u) => {
-        if (Number(u) === cost) return `你計出嚟嘅 ${cost} 係「總價錢」，題目問嘅係「找返幾多錢 (change)」呀！要用 ${paid} − ${cost}！`;
+        if (Number(u) === wrongAns) return `你用錯咗多餘資料呀！題目問嘅係「${askPieces ? '幾多粒糖' : '幾多錢'}」，唔係「${askPieces ? '幾多錢' : '幾多粒糖'}」！`;
         return null;
       }
     };
@@ -589,11 +736,11 @@ window.Generators = window.Generators || {};
   };
 
   // --------------------------------------------------------------------------
-  // 4A Chapter 5: Word Problems (Division — exact, round-up, round-down)
+  // 4A Chapter 5: Word Problems (Division — exact, round-up, round-down, sum-multiple bar model)
   // --------------------------------------------------------------------------
   window.Generators['4a-ch5'] = function () {
     const name = U.pick(U.NAMES);
-    const subtype = U.randInt(1, 3);
+    const subtype = U.randInt(1, 4);
 
     if (subtype === 1) {
       // Exact division word problem
@@ -638,23 +785,48 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 3: Round-down remainder problem ("at most how many can be bought?")
-    const price = U.randInt(18, 48);
-    const qty = U.randInt(6, 18);
-    const rem = U.randInt(3, price - 1);
-    const money = price * qty + rem;
+    if (subtype === 3) {
+      // Round-down remainder problem ("at most how many can be bought?")
+      const price = U.randInt(18, 48);
+      const qty = U.randInt(6, 18);
+      const rem = U.randInt(3, price - 1);
+      const money = price * qty + rem;
+      return {
+        chapterId: '4a-ch5',
+        type: 'number',
+        unit: 'notebooks',
+        fingerprint: `4a5-down-${money}-${price}`,
+        badge: 'Smart Remainder 去尾法應用題',
+        prompt: `Each fancy notebook costs <strong>$${price}</strong>. ${name} has <strong>$${money}</strong>. At most how many notebooks can she buy?`,
+        answer: qty,
+        explainEn: `Step 1: $${money} ÷ $${price} = ${qty} ... $${rem}.<br>Step 2: The remaining $${rem} is not enough to buy another notebook ($${price}).<br>So she can buy at most <strong>${qty}</strong> notebooks.`,
+        explainZh: `呢題係「去尾法」應用題！<br>步驟 1：$${money} ÷ $${price} = ${qty} ... $${rem}<br>步驟 2：剩低嘅 $${rem} 唔夠買多一本（要 $${price}），所以最多只可以買 <strong>${qty}</strong> 本。`,
+        diagnose: (u) => {
+          if (Number(u) === qty + 1) return `剩低嘅 $${rem} 唔夠買多一本 ($${price}) 呀！所以唔可以進一，最多買 ${qty} 本。`;
+          return null;
+        }
+      };
+    }
+
+    // Subtype 4: GHPS WS 6.4 style — Sum & Multiple (和倍問題: total ÷ (1 + k))
+    const name2 = U.pick(U.NAMES.filter(n => n !== name));
+    const k = U.randInt(3, 9);
+    const unitVal = U.randInt(5, 28);
+    const total = unitVal * (1 + k);
+    const askLarger = Math.random() < 0.35;
+    const ans = askLarger ? unitVal * k : unitVal;
     return {
       chapterId: '4a-ch5',
       type: 'number',
-      unit: 'notebooks',
-      fingerprint: `4a5-down-${money}-${price}`,
-      badge: 'Smart Remainder 去尾法應用題',
-      prompt: `Each fancy notebook costs <strong>$${price}</strong>. ${name} has <strong>$${money}</strong>. At most how many notebooks can she buy?`,
-      answer: qty,
-      explainEn: `Step 1: $${money} ÷ $${price} = ${qty} ... $${rem}.<br>Step 2: The remaining $${rem} is not enough to buy another notebook ($${price}).<br>So she can buy at most <strong>${qty}</strong> notebooks.`,
-      explainZh: `呢題係「去尾法」應用題！<br>步驟 1：$${money} ÷ $${price} = ${qty} ... $${rem}<br>步驟 2：剩低嘅 $${rem} 唔夠買多一本（要 $${price}），所以最多只可以買 <strong>${qty}</strong> 本。`,
+      unit: 'sweets',
+      fingerprint: `4a5-summult-${total}-${k}-${askLarger}`,
+      badge: 'GHPS WS 6.4 和倍問題',
+      prompt: `<strong>${total}</strong> sweets are divided between <strong>${name}</strong> and <strong>${name2}</strong>. The number of sweets that ${name} gets is <strong>${k} times</strong> that of ${name2}. How many sweets does <strong>${askLarger ? name : name2}</strong> get?`,
+      answer: ans,
+      explainEn: `Think in equal portions (bar model):<br>${name2} gets <strong>1 portion</strong>, and ${name} gets <strong>${k} portions</strong>.<br>Total portions = 1 + ${k} = <strong>${1 + k} portions</strong>.<br>Step 1: 1 portion (${name2}) = ${total} ÷ (1 + ${k}) = ${total} ÷ ${1 + k} = <strong>${unitVal}</strong>.${askLarger ? `<br>Step 2: ${name} gets ${unitVal} × ${k} = <strong>${ans}</strong> sweets.` : ''}`,
+      explainZh: `用「份數／線段圖」去諗（和倍問題）：<br>${name2} 有 <strong>1 份</strong>，${name} 係佢嘅 ${k} 倍，即係有 <strong>${k} 份</strong>，加埋總共有 <strong>(1 + ${k}) = ${1 + k} 份</strong>！<br>步驟 1：1 份（${name2}）= ${total} ÷ (1 + ${k}) = <strong>${unitVal}</strong> 粒。${askLarger ? `<br>步驟 2：題目問 ${name}（${k} 份）= ${unitVal} × ${k} = <strong>${ans}</strong> 粒。` : ''}`,
       diagnose: (u) => {
-        if (Number(u) === qty + 1) return `剩低嘅 $${rem} 唔夠買多一本 ($${price}) 呀！所以唔可以進一，最多買 ${qty} 本。`;
+        if (Number(u) === Math.floor(total / k)) return `小心唔好直接除以 ${k} 呀！${name2} 自己都有 1 份，所以總共係 (1 + ${k}) = ${1 + k} 份！`;
         return null;
       }
     };

@@ -36,8 +36,8 @@
 
   // Persistent State
   let state = loadState();
-  // Session State
-  const seenFingerprints = new Set();
+  // Session State (persisted seenFingerprints across days!)
+  const seenFingerprints = new Set(Array.isArray(state.seenFingerprints) ? state.seenFingerprints : []);
   let session = {
     mode: 'chapter', // 'chapter' | 'mix' | 'exam'
     label: '',
@@ -68,6 +68,7 @@
 
   function saveState() {
     try {
+      state.seenFingerprints = Array.from(seenFingerprints).slice(-600);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
   }
@@ -271,10 +272,11 @@
       q = candidate;
     }
     // Keep Set bounded if she does 1000+ questions
-    if (seenFingerprints.size > 800) {
+    if (seenFingerprints.size > 600) {
       const first = seenFingerprints.values().next().value;
       seenFingerprints.delete(first);
     }
+    saveState();
     return q;
   }
 
