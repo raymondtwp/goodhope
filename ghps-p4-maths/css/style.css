@@ -695,6 +695,12 @@ body {
   gap: 8px;
 }
 
+.rotated-compass-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .map-north-badge {
   background: #fee2e2;
   color: #b91c1c;

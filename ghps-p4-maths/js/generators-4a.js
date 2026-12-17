@@ -233,10 +233,10 @@ window.Generators = window.Generators || {};
   const U = window.MathsUtils;
 
   // --------------------------------------------------------------------------
-  // 4A Chapter 1: Properties of Multiplication (Distributive & Scaling)
+  // 4A Chapter 1: Properties of Multiplication (Distributive, Scaling & Factor Balancing)
   // --------------------------------------------------------------------------
   window.Generators['4a-ch1'] = function (level = 1) {
-    const subtype = U.pickSubtype(level, [1, 2, 4, 6], [2, 3, 5, 6, 7], [3, 5, 7, 8]);
+    const subtype = U.pickSubtype(level, [1, 2, 4, 6], [2, 3, 5, 7, 9, 10], [3, 5, 7, 8, 9, 10]);
 
     if (subtype === 1) {
       // Factoring out common multiplier: a × b + a × c = a × (b + c)
@@ -401,33 +401,89 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 8: GHPS Revision Quiz Q11: If 16 × 15 = ▲, then 48 × 3 × 5 = ? -> ▲ × 3
-    const baseA = U.pick([12, 14, 16, 18, 24]);
-    const [f1, f2] = U.pick([[3, 5], [2, 7], [3, 4], [4, 5], [2, 9]]);
-    const baseB = f1 * f2;
-    const scale = U.pick([2, 3, 4, 5]);
-    const bigA = baseA * scale;
-    const ans = `▲ × ${scale}`;
-    const opts = U.uniqueOptions(ans, ['▲ × 2', '▲ × 3', '▲ × 4', '▲ × 5', '▲ × 6'], 4);
-    return {
-      chapterId: '4a-ch1',
-      type: 'mcq',
-      fingerprint: `4a1-revq11-${baseA}-${baseB}-${scale}`,
-      badge: 'GHPS Quiz 必考倍數代換',
-      prompt: `Given that <strong>${baseA} × ${baseB} = ▲</strong>, express <strong>${bigA} × ${f1} × ${f2}</strong> using <strong>▲</strong>:`,
-      mathDisplay: `${bigA} × ${f1} × ${f2} = ?`,
-      options: opts,
-      answer: ans,
-      explainEn: `We do NOT need to calculate ▲ as a number!<br>Step 1: Group ${f1} × ${f2} = <strong>${baseB}</strong>.<br>Step 2: Notice ${bigA} = ${baseA} × <strong>${scale}</strong>.<br>Step 3: ${bigA} × ${f1} × ${f2} = (${baseA} × ${scale}) × ${baseB} = (${baseA} × ${baseB}) × ${scale} = <strong>${ans}</strong>!`,
-      explainZh: `呢題係德望 Revision Quiz 必考「符號代換題」（唔使計出 ▲ 係幾多！）：<br>步驟 1：先將後面兩個數乘埋：${f1} × ${f2} = <strong>${baseB}</strong>。<br>步驟 2：睇前面：${bigA} 係 ${baseA} 嘅 <strong>${scale} 倍</strong>（${baseA} × ${scale} = ${bigA}）。<br>步驟 3：所以 ${bigA} × ${baseB} = (${baseA} × ${baseB}) × ${scale} = <strong>${ans}</strong>！`
-    };
+    if (subtype === 8) {
+      // GHPS Revision Quiz Q11: If 16 × 15 = ▲, then 48 × 3 × 5 = ? -> ▲ × 3
+      const baseA = U.pick([12, 14, 16, 18, 24]);
+      const [f1, f2] = U.pick([[3, 5], [2, 7], [3, 4], [4, 5], [2, 9]]);
+      const baseB = f1 * f2;
+      const scale = U.pick([2, 3, 4, 5]);
+      const bigA = baseA * scale;
+      const ans = `▲ × ${scale}`;
+      const opts = U.uniqueOptions(ans, ['▲ × 2', '▲ × 3', '▲ × 4', '▲ × 5', '▲ × 6'], 4);
+      return {
+        chapterId: '4a-ch1',
+        type: 'mcq',
+        fingerprint: `4a1-revq11-${baseA}-${baseB}-${scale}`,
+        badge: 'GHPS Quiz 必考倍數代換',
+        prompt: `Given that <strong>${baseA} × ${baseB} = ▲</strong>, express <strong>${bigA} × ${f1} × ${f2}</strong> using <strong>▲</strong>:`,
+        mathDisplay: `${bigA} × ${f1} × ${f2} = ?`,
+        options: opts,
+        answer: ans,
+        explainEn: `We do NOT need to calculate ▲ as a number!<br>Step 1: Group ${f1} × ${f2} = <strong>${baseB}</strong>.<br>Step 2: Notice ${bigA} = ${baseA} × <strong>${scale}</strong>.<br>Step 3: ${bigA} × ${f1} × ${f2} = (${baseA} × ${scale}) × ${baseB} = (${baseA} × ${baseB}) × ${scale} = <strong>${ans}</strong>!`,
+        explainZh: `呢題係德望 Revision Quiz 必考「符號代換題」（唔使計出 ▲ 係幾多！）：<br>步驟 1：先將後面兩個數乘埋：${f1} × ${f2} = <strong>${baseB}</strong>。<br>步驟 2：睇前面：${bigA} 係 ${baseA} 嘅 <strong>${scale} 倍</strong>（${baseA} × ${scale} = ${bigA}）。<br>步驟 3：所以 ${bigA} × ${baseB} = (${baseA} × ${baseB}) × ${scale} = <strong>${ans}</strong>！`
+      };
+    }
+
+    if (subtype === 9) {
+      // GHPS Revision WS Q11: Factor balancing e.g. 23 × 45 = [ ? ] × 15
+      const a = U.randInt(13, 39);
+      const smallB = U.pick([12, 15, 16, 18, 20, 25]);
+      const k = U.pick([2, 3, 4]);
+      const bigB = smallB * k;
+      const ans = a * k;
+      return {
+        chapterId: '4a-ch1',
+        type: 'number',
+        fingerprint: `4a1-bal-${a}-${bigB}-${smallB}`,
+        badge: 'GHPS WS 乘法等式平衡',
+        prompt: `Find the missing number so both sides are equal:`,
+        mathDisplay: `${a} × ${bigB} = [ ? ] × ${smallB}`,
+        answer: ans,
+        explainEn: `Compare ${bigB} and ${smallB}: ${bigB} ÷ ${smallB} = <strong>${k}</strong> (divided by ${k}).<br>To keep the product equal, multiply ${a} by ${k}: ${a} × ${k} = <strong>${ans}</strong>!`,
+        explainZh: `唔使乘晒出嚟！睇右邊：${bigB} 變成 ${smallB}（除咗 <strong>${k}</strong>），所以左邊個 ${a} 要<strong>乘返 ${k}</strong> 先會相等：<br>${a} × ${k} = <strong>${ans}</strong>！`
+      };
+    }
+
+    // Subtype 10: GHPS Revision WS Q31 & Q33: Faster method (125 × 64 OR 996 × 38)
+    if (Math.random() < 0.5) {
+      const k = U.pick([3, 4, 5, 6, 7, 8, 9]);
+      const b = 8 * k;
+      const ans = 125 * b;
+      return {
+        chapterId: '4a-ch1',
+        type: 'number',
+        fingerprint: `4a1-125x-${b}`,
+        badge: 'GHPS WS 巧算 (125 × 8)',
+        prompt: `Use a faster method (splitting ${b} = 8 × ${k}) to calculate:`,
+        mathDisplay: `125 × ${b} = ?`,
+        answer: ans,
+        explainEn: `Split ${b} into 8 × ${k}, because 125 × 8 = <strong>1000</strong>!<br>125 × ${b} = (125 × 8) × ${k} = 1000 × ${k} = <strong>${ans}</strong>.`,
+        explainZh: `見到 125 就搵好朋友「8」（125 × 8 = 1000）！<br>125 × ${b} = 125 × 8 × ${k} = 1000 × ${k} = <strong>${ans}</strong>！`
+      };
+    } else {
+      const delta = U.pick([2, 3, 4, 5]);
+      const near1000 = 1000 - delta;
+      const b = U.randInt(18, 48);
+      const ans = near1000 * b;
+      return {
+        chapterId: '4a-ch1',
+        type: 'number',
+        fingerprint: `4a1-99x-${near1000}-${b}`,
+        badge: 'GHPS WS 巧算 (接近1000)',
+        prompt: `Use a faster method (rewrite ${near1000} as 1000 − ${delta}) to calculate:`,
+        mathDisplay: `${near1000} × ${b} = ?`,
+        answer: ans,
+        explainEn: `Rewrite ${near1000} as (1000 − ${delta}):<br>(1000 − ${delta}) × ${b} = 1000 × ${b} − ${delta} × ${b} = ${1000 * b} − ${delta * b} = <strong>${ans}</strong>.`,
+        explainZh: `將 ${near1000} 寫成 (1000 − ${delta}) 用分配律計快好多：<br>= 1000 × ${b} − ${delta} × ${b} = ${1000 * b} − ${delta * b} = <strong>${ans}</strong>！`
+      };
+    }
   };
 
   // --------------------------------------------------------------------------
   // 4A Chapter 2: Multiplication (2x2, 3x2, Commutative/Associative, Estimation, Challenge)
   // --------------------------------------------------------------------------
   window.Generators['4a-ch2'] = function (level = 1) {
-    const subtype = U.pickSubtype(level, [1, 3, 5], [2, 3, 4, 5], [2, 4, 6, 7]);
+    const subtype = U.pickSubtype(level, [1, 3, 5], [2, 3, 4, 5, 8], [2, 6, 7, 8, 9]);
 
     if (subtype === 1) {
       // 2-digit x 2-digit
@@ -569,32 +625,79 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 7: GHPS Revision Quiz Q10: 2-digit odd × 2-digit odd -> possible product!
-    const o1 = U.randInt(11, 49) * 2 - 1; // odd 2-digit (21..97)
-    const o2 = U.randInt(6, 45) * 2 - 1;  // odd 2-digit (11..89)
-    const ans = o1 * o2;
-    const tooSmall = U.randInt(61, 119) | 1; // odd but < 121
-    const tooBig = U.pick([9851, 9913, 9999, 10201]); // odd but > 9801
-    const evenTrap = U.randInt(1200, 4800) * 2; // even!
+    if (subtype === 7) {
+      // GHPS Revision Quiz Q10: 2-digit odd × 2-digit odd -> possible product!
+      const o1 = U.randInt(11, 49) * 2 - 1;
+      const o2 = U.randInt(6, 45) * 2 - 1;
+      const ans = o1 * o2;
+      const tooSmall = U.randInt(61, 119) | 1;
+      const tooBig = U.pick([9851, 9913, 9999, 10201]);
+      const evenTrap = U.randInt(1200, 4800) * 2;
+      return {
+        chapterId: '4a-ch2',
+        type: 'mcq',
+        fingerprint: `4a2-oddodd-${ans}`,
+        badge: 'GHPS Quiz 單雙數與範圍推理',
+        prompt: `If a <strong>2-digit odd number</strong> multiplies another <strong>2-digit odd number</strong>, which of the following CAN be the product?`,
+        options: U.shuffle([String(ans), String(tooSmall), String(tooBig), String(evenTrap)]),
+        answer: String(ans),
+        explainEn: `Check 2 rules:<br>1️⃣ Odd × Odd = <strong>Odd</strong> (so ${evenTrap} is impossible!).<br>2️⃣ Range: smallest = 11 × 11 = <strong>121</strong>; largest = 99 × 99 = <strong>9801</strong>.<br>${tooSmall} is too small (< 121), ${tooBig} is too big (> 9801). Only <strong>${ans}</strong> works!`,
+        explainZh: `檢查兩個條件：<br>1️⃣ 單數 × 單數 = <strong>單數</strong>（排除雙數 ${evenTrap}）。<br>2️⃣ 範圍：最小 11 × 11 = <strong>121</strong>，最大 99 × 99 = <strong>9801</strong>（排除太細嘅 ${tooSmall} 同太大嘅 ${tooBig}）。<br>所以只有 <strong>${ans}</strong> 啱！`
+      };
+    }
+
+    if (subtype === 8) {
+      // GHPS Revision WS Q42: Greatest 2-digit × Smallest 2-digit from 4 nonzero cards!
+      const cards = U.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4).sort((a, b) => a - b);
+      // cards = [c0 < c1 < c2 < c3]; greatest 2-digit = c3*10 + c2, smallest 2-digit = c0*10 + c1
+      const big = cards[3] * 10 + cards[2];
+      const small = cards[0] * 10 + cards[1];
+      const ans = big * small;
+      const display = U.shuffle(cards).join(', ');
+      return {
+        chapterId: '4a-ch2',
+        type: 'number',
+        fingerprint: `4a2-bigsmall-${cards.join('')}`,
+        badge: 'GHPS WS 最大兩位×最小兩位',
+        prompt: `Use the four numbers <strong>${display}</strong> (each once only) to form the <strong>greatest 2-digit number</strong> and the <strong>smallest 2-digit number</strong>. What is their product?`,
+        answer: ans,
+        explainEn: `Greatest 2-digit number = <strong>${big}</strong>.<br>Smallest 2-digit number = <strong>${small}</strong>.<br>Product = ${big} × ${small} = <strong>${ans}</strong>.`,
+        explainZh: `最大兩位數 = <strong>${big}</strong>，最小兩位數 = <strong>${small}</strong>。<br>乘積 = ${big} × ${small} = <strong>${ans}</strong>！`
+      };
+    }
+
+    // Subtype 9: GHPS Revision WS Q43: Smallest ODD product puzzle (●3 × 2▲)!
+    const u1 = U.pick([3, 5, 7]);
+    const t2 = U.pick([2, 3, 4]);
+    const correctOpt = `● = 1, ▲ = 1`;
+    const trapEven = `● = 1, ▲ = 0`;
+    const d2 = `● = 1, ▲ = 2`;
+    const d3 = `● = 2, ▲ = 1`;
+    const prodAns = (10 + u1) * (t2 * 10 + 1);
+    const prodTrap = (10 + u1) * (t2 * 10);
     return {
       chapterId: '4a-ch2',
       type: 'mcq',
-      fingerprint: `4a2-oddodd-${ans}`,
-      badge: 'GHPS Quiz 單雙數與範圍推理',
-      prompt: `If a <strong>2-digit odd number</strong> multiplies another <strong>2-digit odd number</strong>, which of the following CAN be the product?`,
-      options: U.shuffle([String(ans), String(tooSmall), String(tooBig), String(evenTrap)]),
-      answer: String(ans),
-      explainEn: `Check 2 rules:<br>1️⃣ Odd × Odd = <strong>Odd</strong> (so ${evenTrap} is impossible!).<br>2️⃣ Range: smallest = 11 × 11 = <strong>121</strong>; largest = 99 × 99 = <strong>9801</strong>.<br>${tooSmall} is too small (< 121), ${tooBig} is too big (> 9801). Only <strong>${ans}</strong> works!`,
-      explainZh: `檢查兩個條件：<br>1️⃣ 單數 × 單數 = <strong>單數</strong>（排除雙數 ${evenTrap}）。<br>2️⃣ 範圍：最小 11 × 11 = <strong>121</strong>，最大 99 × 99 = <strong>9801</strong>（排除太細嘅 ${tooSmall} 同太大嘅 ${tooBig}）。<br>所以只有 <strong>${ans}</strong> 啱！`
+      fingerprint: `4a2-smallodd-${u1}-${t2}`,
+      badge: 'GHPS WS 最小單數積陷阱題',
+      prompt: `Which values of <strong>●</strong> and <strong>▲</strong> make the product of <strong>(●${u1}) × (${t2}▲)</strong> the <strong>SMALLEST ODD</strong> number?`,
+      options: U.shuffle([correctOpt, trapEven, d2, d3]),
+      answer: correctOpt,
+      explainEn: `Watch out for the word <strong>ODD</strong>!<br>If ▲ = 0, then (1${u1}) × (${t2}0) = ${prodTrap} is <strong>EVEN</strong> ✗.<br>To be ODD and smallest, choose ● = 1 and ▲ = 1 → 1${u1} × ${t2}1 = <strong>${prodAns}</strong> (odd ✓)!`,
+      explainZh: `小心題目要<strong>「最小單數 (smallest ODD)」</strong>！<br>如果揀 ▲ = 0，乘出嚟係 ${prodTrap}（雙數 ✗）！<br>要單數又要最細，揀 ● = 1, ▲ = 1 → 1${u1} × ${t2}1 = <strong>${prodAns}</strong>（單數 ✓）！`,
+      diagnose: (u) => {
+        if (u === trapEven) return `中咗「單數 (odd)」陷阱啦！如果 ▲ = 0，乘出嚟尾數係 0（雙數 ${prodTrap}），唔係單數呀！`;
+        return null;
+      }
     };
   };
 
   // --------------------------------------------------------------------------
-  // 4A Chapter 3: Word Problems (Multiplication & Mixed Operations)
+  // 4A Chapter 3: Word Problems (Multiplication, Buy-5-Get-1-Free, Car Park, Red Herring)
   // --------------------------------------------------------------------------
   window.Generators['4a-ch3'] = function (level = 1) {
     const name = U.pick(U.NAMES);
-    const subtype = U.pickSubtype(level, [1, 2], [2, 3, 5], [4, 5, 6, 7]);
+    const subtype = U.pickSubtype(level, [1, 2], [2, 3, 5, 8, 9], [4, 6, 7, 8, 9, 10]);
 
     if (subtype === 1) {
       // Pure multiplication word problem (2-digit x 2-digit or 3-digit x 2-digit)
@@ -741,31 +844,107 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 7: GHPS Revision Quiz Q13: Rooms × Tables × Seats vs People ("Were there enough seats?")
-    const rooms = U.randInt(3, 5);
-    const tables = U.randInt(14, 24);
-    const seatsPerTable = U.randInt(12, 18);
-    const totalSeats = rooms * tables * seatsPerTable;
-    const isEnough = Math.random() < 0.5;
-    const people = isEnough ? totalSeats - U.randInt(40, 220) : totalSeats + U.randInt(40, 220);
+    if (subtype === 7) {
+      // GHPS Revision Quiz Q13: Rooms × Tables × Seats vs People ("Were there enough seats?")
+      const rooms = U.randInt(3, 5);
+      const tables = U.randInt(14, 24);
+      const seatsPerTable = U.randInt(12, 18);
+      const totalSeats = rooms * tables * seatsPerTable;
+      const isEnough = Math.random() < 0.5;
+      const people = isEnough ? totalSeats - U.randInt(40, 220) : totalSeats + U.randInt(40, 220);
+      return {
+        chapterId: '4a-ch3',
+        type: 'mcq',
+        fingerprint: `4a3-seats-${rooms}-${tables}-${seatsPerTable}-${people}`,
+        badge: 'GHPS Quiz 夠唔夠位比較題',
+        prompt: `<strong>${people} workers</strong> had lunch in a restaurant. There were <strong>${rooms} rooms</strong> in the restaurant. Each room had <strong>${tables} tables</strong>, and each table could seat <strong>${seatsPerTable} people</strong>. Were there enough seats for all of them?`,
+        options: ['Yes, there were enough seats', 'No, there were not enough seats'],
+        answer: isEnough ? 'Yes, there were enough seats' : 'No, there were not enough seats',
+        explainEn: `Step 1: Find the total number of seats by multiplying all three:<br>Total seats = ${rooms} × ${tables} × ${seatsPerTable} = <strong>${totalSeats} seats</strong>.<br>Step 2: Compare: ${totalSeats} ${isEnough ? '≥' : '<'} ${people}.<br>So there <strong>${isEnough ? 'were' : 'were not'}</strong> enough seats!`,
+        explainZh: `先用連乘計出總座位數，再同人數比較！<br>步驟 1：總座位數 = ${rooms} × ${tables} × ${seatsPerTable} = <strong>${totalSeats} 個位</strong>。<br>步驟 2：比較 ${totalSeats} ${isEnough ? '≥' : '<'} ${people}，所以<strong>${isEnough ? '夠位 (were enough)' : '唔夠位 (were not enough)'}</strong>！`
+      };
+    }
+
+    if (subtype === 8) {
+      // GHPS Revision WS Q35 & Q56: Buy 5 get 1 free!
+      const price = U.pick([38, 42, 48, 65, 120, 130]);
+      const qty = U.pick([12, 16, 18, 20]);
+      const free = Math.floor(qty / 6);
+      const paidQty = qty - free;
+      const ans = paidQty * price;
+      return {
+        chapterId: '4a-ch3',
+        type: 'number',
+        unit: 'dollars ($)',
+        fingerprint: `4a3-b5g1-${price}-${qty}`,
+        badge: 'GHPS WS 買5送1優惠題',
+        prompt: `Each gift box costs <strong>$${price}</strong> with a special offer: <strong>"Buy 5 and get 1 for free"</strong>. Mrs Li bought <strong>${qty} gift boxes</strong> in total. How much did she pay at least?`,
+        answer: ans,
+        explainEn: `"Buy 5 get 1 free" means every group of <strong>6 boxes</strong> has 1 free box!<br>Step 1: Free boxes = ${qty} ÷ 6 = <strong>${free} free boxes</strong>.<br>Step 2: Boxes paid = ${qty} − ${free} = <strong>${paidQty} boxes</strong>.<br>Step 3: Total = $${price} × ${paidQty} = <strong>$${ans}</strong>!`,
+        explainZh: `「買 5 送 1」即係每 <strong>6 盒</strong>入面有 1 盒免費！<br>步驟 1：免費盒數 = ${qty} ÷ 6 = <strong>${free} 盒免費</strong>。<br>步驟 2：實際要俾錢嘅盒數 = ${qty} − ${free} = <strong>${paidQty} 盒</strong>。<br>步驟 3：總價 = $${price} × ${paidQty} = <strong>$${ans}</strong>！`,
+        diagnose: (u) => {
+          if (Number(u) === qty * price) return `你無用到「買 5 送 1」優惠呀！${qty} 盒入面有 ${free} 盒係免費嘅，只需俾 ${paidQty} 盒錢！`;
+          return null;
+        }
+      };
+    }
+
+    if (subtype === 9) {
+      // GHPS Revision WS Q54: Car park fee (less than 1 hour charged as 1 full hour!)
+      const startHr = U.pick([9, 10, 11]);
+      const durationFullHrs = U.randInt(4, 11);
+      const extraMins = U.pick([15, 25, 40, 50]);
+      const endHr24 = startHr + durationFullHrs;
+      const endHr12 = endHr24 > 12 ? endHr24 - 12 : endHr24;
+      const chargedHrs = durationFullHrs + 1;
+      const rate = U.pick([18, 22, 23, 25, 28]);
+      const ans = chargedHrs * rate;
+      return {
+        chapterId: '4a-ch3',
+        type: 'number',
+        unit: 'dollars ($)',
+        fingerprint: `4a3-park-${startHr}-${endHr24}-${extraMins}-${rate}`,
+        badge: 'GHPS WS 停車場不足一小時陷阱',
+        prompt: `Mr Ma parked his car from <strong>${startHr}:00 a.m.</strong> to <strong>${endHr12}:${extraMins} p.m.</strong>. The car park charges <strong>$${rate} each hour</strong> (hourly fee is charged for parking time less than an hour). How much should he pay in total?`,
+        answer: ans,
+        explainEn: `Step 1: Convert ${endHr12}:${extraMins} p.m. to 24-hour time = <strong>${endHr24}:${extraMins}</strong>.<br>Step 2: Parking duration = ${endHr24}:${extraMins} − ${startHr}:00 = <strong>${durationFullHrs} hours ${extraMins} minutes</strong>.<br>Step 3: Since less than an hour counts as 1 full hour → <strong>${chargedHrs} hours</strong>!<br>Step 4: $${rate} × ${chargedHrs} = <strong>$${ans}</strong>!`,
+        explainZh: `步驟 1：轉做 24 小時制：${endHr12}:${extraMins} p.m. = <strong>${endHr24}:${extraMins}</strong>。<br>步驟 2：泊車時間 = ${endHr24}:${extraMins} − ${startHr}:00 = <strong>${durationFullHrs} 小時 ${extraMins} 分鐘</strong>。<br>步驟 3：不足一小時當一小時收費 → 共計 <strong>${chargedHrs} 小時</strong>！<br>步驟 4：$${rate} × ${chargedHrs} = <strong>$${ans}</strong>！`,
+        diagnose: (u) => {
+          if (Number(u) === durationFullHrs * rate) return `小心！剩低嘅 ${extraMins} 分鐘「不足一小時當一小時收費」，所以要計 ${chargedHrs} 小時（唔係 ${durationFullHrs} 小時）！`;
+          return null;
+        }
+      };
+    }
+
+    // Subtype 10: GHPS Revision WS Q53: Red Herring Beads Trap (ignore green beads!)
+    const red = U.randInt(125, 285);
+    const diff = U.randInt(32, 78);
+    const times = U.randInt(12, 22);
+    const ans = red * times;
+    const trapAdd = (red + diff) * times;
+    const trapSub = (red - diff) * times;
     return {
       chapterId: '4a-ch3',
-      type: 'mcq',
-      fingerprint: `4a3-seats-${rooms}-${tables}-${seatsPerTable}-${people}`,
-      badge: 'GHPS Quiz 夠唔夠位比較題',
-      prompt: `<strong>${people} workers</strong> had lunch in a restaurant. There were <strong>${rooms} rooms</strong> in the restaurant. Each room had <strong>${tables} tables</strong>, and each table could seat <strong>${seatsPerTable} people</strong>. Were there enough seats for all of them?`,
-      options: ['Yes, there were enough seats', 'No, there were not enough seats'],
-      answer: isEnough ? 'Yes, there were enough seats' : 'No, there were not enough seats',
-      explainEn: `Step 1: Find the total number of seats by multiplying all three:<br>Total seats = ${rooms} × ${tables} × ${seatsPerTable} = <strong>${totalSeats} seats</strong>.<br>Step 2: Compare: ${totalSeats} ${isEnough ? '≥' : '<'} ${people}.<br>So there <strong>${isEnough ? 'were' : 'were not'}</strong> enough seats!`,
-      explainZh: `先用連乘計出總座位數，再同人數比較！<br>步驟 1：總座位數 = ${rooms} × ${tables} × ${seatsPerTable} = <strong>${totalSeats} 個位</strong>。<br>步驟 2：比較 ${totalSeats} ${isEnough ? '≥' : '<'} ${people}，所以<strong>${isEnough ? '夠位 (were enough)' : '唔夠位 (were not enough)'}</strong>！`
+      type: 'number',
+      unit: 'yellow beads',
+      fingerprint: `4a3-beads-${red}-${diff}-${times}`,
+      badge: 'GHPS WS 必考多餘條件陷阱',
+      prompt: `There are <strong>${red} red beads</strong> in a handicraft shop. There are <strong>${diff} more red beads than green beads</strong>. The number of <strong>yellow beads</strong> is <strong>${times} times that of RED beads</strong>. How many yellow beads are there?`,
+      answer: ans,
+      explainEn: `Read carefully! Yellow beads are ${times} times that of <strong>RED</strong> beads (NOT green beads — the green beads sentence is extra information!).<br>Yellow beads = ${red} × ${times} = <strong>${ans}</strong>!`,
+      explainZh: `超級審題陷阱！題目話黃珠係<strong>紅珠（RED beads）</strong>嘅 ${times} 倍，所以「紅珠比綠珠多 ${diff} 粒」係<strong>多餘資料</strong>，完全唔使用！<br>黃珠 = ${red} × ${times} = <strong>${ans}</strong>！`,
+      diagnose: (u) => {
+        if (Number(u) === trapAdd || Number(u) === trapSub) return `中咗多餘資料陷阱呀！黃珠係「紅珠 (${red})」嘅 ${times} 倍，唔關綠珠事，直接計 ${red} × ${times} = ${ans} 就得！`;
+        return null;
+      }
     };
   };
 
   // --------------------------------------------------------------------------
-  // 4A Chapter 4: Division (2-digit divisor, 2- or 3-digit dividend, estimation, reverse)
+  // 4A Chapter 4: Division (2-digit divisor, estimation, reverse dividend/divisor, consecutive, mystery)
   // --------------------------------------------------------------------------
   window.Generators['4a-ch4'] = function (level = 1) {
-    const subtype = U.pickSubtype(level, [1, 3], [2, 3, 4], [2, 4, 5]);
+    const subtype = U.pickSubtype(level, [1, 3], [2, 3, 4, 6, 7], [2, 5, 6, 7, 8]);
 
     if (subtype === 1) {
       // Exact division: 3-digit ÷ 2-digit (no remainder)
@@ -850,30 +1029,88 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 5: GHPS Revision Quiz Q3: Reverse division [ ? ] ÷ d = q ... r
-    const d = U.randInt(12, 29);
-    const q = U.randInt(12, 34);
-    const r = U.randInt(2, d - 1);
-    const ans = d * q + r;
+    if (subtype === 5) {
+      // GHPS Revision Quiz Q3: Reverse division [ ? ] ÷ d = q ... r
+      const d = U.randInt(12, 29);
+      const q = U.randInt(12, 34);
+      const r = U.randInt(2, d - 1);
+      const ans = d * q + r;
+      return {
+        chapterId: '4a-ch4',
+        type: 'number',
+        fingerprint: `4a4-rev-${d}-${q}-${r}`,
+        badge: 'GHPS Quiz 逆推被除數',
+        prompt: `Find the missing dividend (被除數):`,
+        mathDisplay: `[ ? ] ÷ ${d} = ${q} ... ${r}`,
+        answer: ans,
+        explainEn: `Formula: <strong>Dividend = Divisor × Quotient + Remainder</strong><br>= ${d} × ${q} + ${r} = ${d * q} + ${r} = <strong>${ans}</strong>.`,
+        explainZh: `逆推公式：<strong>被除數 = 除數 × 商 + 餘數</strong><br>= ${d} × ${q} + ${r} = ${d * q} + ${r} = <strong>${ans}</strong>！`
+      };
+    }
+
+    if (subtype === 6) {
+      // GHPS Revision WS Q15 & Q17: Find missing DIVISOR! 89 ÷ [ ? ] = 5 ... 4
+      const d = U.randInt(12, 24);
+      const q = U.randInt(5, 25);
+      const r = U.randInt(2, d - 2);
+      const dividend = d * q + r;
+      return {
+        chapterId: '4a-ch4',
+        type: 'number',
+        fingerprint: `4a4-revdiv-${dividend}-${q}-${r}`,
+        badge: 'GHPS WS 逆推除數',
+        prompt: `Find the missing divisor (除數):`,
+        mathDisplay: `${dividend} ÷ [ ? ] = ${q} ... ${r}`,
+        answer: d,
+        explainEn: `Step 1: Subtract the remainder first: ${dividend} − ${r} = ${dividend - r}.<br>Step 2: Divide by the quotient: ${dividend - r} ÷ ${q} = <strong>${d}</strong>!`,
+        explainZh: `逆推除數口訣：<strong>先減餘數，再除以商</strong>！<br>(${dividend} − ${r}) ÷ ${q} = ${dividend - r} ÷ ${q} = <strong>${d}</strong>！`
+      };
+    }
+
+    if (subtype === 7) {
+      // GHPS Revision WS Q18 & Q19: Consecutive division (500 ÷ 25 ÷ 4 = 5)
+      const q = U.randInt(3, 12);
+      const [d1, d2] = U.pick([[25, 4], [16, 4], [15, 4], [12, 5], [18, 5], [20, 3]]);
+      const total = q * d1 * d2;
+      return {
+        chapterId: '4a-ch4',
+        type: 'number',
+        fingerprint: `4a4-consec-${total}-${d1}-${d2}`,
+        badge: 'GHPS WS 連除法',
+        prompt: `Calculate:`,
+        mathDisplay: `${total} ÷ ${d1} ÷ ${d2} = ?`,
+        answer: q,
+        explainEn: `Divide from left to right (or divide by ${d1} × ${d2} = ${d1 * d2}):<br>${total} ÷ ${d1} = ${total / d1}, then ${total / d1} ÷ ${d2} = <strong>${q}</strong>!`,
+        explainZh: `由左至右順次序除（或者直接除以 ${d1} × ${d2} = ${d1 * d2}）：<br>${total} ÷ ${d1} = ${total / d1}，再 ${total / d1} ÷ ${d2} = <strong>${q}</strong>！`
+      };
+    }
+
+    // Subtype 8: GHPS Revision WS Q50: Mystery 2-digit repeated-digit dividend ★ ÷ d = q ... ▲ (▲ > threshold)
+    const bank = [
+      { d: 30, q: 2, minR: 25, star: 88, rem: 28 },
+      { d: 20, q: 3, minR: 15, star: 77, rem: 17 },
+      { d: 25, q: 3, minR: 20, star: 99, rem: 24 },
+      { d: 30, q: 2, minR: 15, star: 77, rem: 17 }
+    ];
+    const item = U.pick(bank);
     return {
       chapterId: '4a-ch4',
       type: 'number',
-      fingerprint: `4a4-rev-${d}-${q}-${r}`,
-      badge: 'GHPS Quiz 逆推被除數',
-      prompt: `Find the missing dividend (被除數):`,
-      mathDisplay: `[ ? ] ÷ ${d} = ${q} ... ${r}`,
-      answer: ans,
-      explainEn: `Formula: <strong>Dividend = Divisor × Quotient + Remainder</strong><br>= ${d} × ${q} + ${r} = ${d * q} + ${r} = <strong>${ans}</strong>.`,
-      explainZh: `逆推公式：<strong>被除數 = 除數 × 商 + 餘數</strong><br>= ${d} × ${q} + ${r} = ${d * q} + ${r} = <strong>${ans}</strong>！`
+      fingerprint: `4a4-mystery-${item.d}-${item.q}-${item.star}`,
+      badge: 'GHPS WS 神秘數字挑戰題',
+      prompt: `In <strong>★ ÷ ${item.d} = ${item.q} ... ▲</strong>, ★ is a <strong>2-digit number</strong> whose <strong>tens digit and units digit are the SAME</strong> (e.g. 66, 77, 88), and the remainder <strong>▲ is greater than ${item.minR}</strong>. What number does <strong>★</strong> represent?`,
+      answer: item.star,
+      explainEn: `Step 1: ${item.d} × ${item.q} = ${item.d * item.q}.<br>Step 2: Since ▲ > ${item.minR} and ▲ < ${item.d}, ★ must be between <strong>${item.d * item.q + item.minR + 1}</strong> and <strong>${item.d * item.q + item.d - 1}</strong>.<br>Step 3: The only 2-digit number with identical digits in this range is <strong>${item.star}</strong> (${item.star} ÷ ${item.d} = ${item.q} ... ${item.rem})!`,
+      explainZh: `步驟 1：${item.d} × ${item.q} = ${item.d * item.q}。<br>步驟 2：餘數 ▲ 大過 ${item.minR} 又要細過除數 ${item.d}，所以 ★ 介乎 <strong>${item.d * item.q + item.minR + 1} 至 ${item.d * item.q + item.d - 1}</strong>。<br>步驟 3：呢個範圍入面十位同個位一樣嘅數只有 <strong>${item.star}</strong>（${item.star} ÷ ${item.d} = ${item.q} ... ${item.rem}）！`
     };
   };
 
   // --------------------------------------------------------------------------
-  // 4A Chapter 5: Word Problems (Division — exact, round-up, round-down, sum-multiple, how many more needed)
+  // 4A Chapter 5: Word Problems (Division — exact, round-up, round-down, sum-multiple, how many more, two-step, remainder added)
   // --------------------------------------------------------------------------
   window.Generators['4a-ch5'] = function (level = 1) {
     const name = U.pick(U.NAMES);
-    const subtype = U.pickSubtype(level, [1, 2], [2, 3, 4], [2, 3, 4, 5]);
+    const subtype = U.pickSubtype(level, [1, 2], [2, 3, 4, 6], [3, 4, 5, 6, 7]);
 
     if (subtype === 1) {
       // Exact division word problem
@@ -966,26 +1203,65 @@ window.Generators = window.Generators || {};
       };
     }
 
-    // Subtype 5: GHPS Revision Quiz Q6: "How many MORE mangoes needed to make the last cake with none left?"
-    const perCake = U.randInt(12, 24);
-    const fullCakes = U.randInt(14, 28);
-    const rem = U.randInt(2, perCake - 2);
-    const total = perCake * fullCakes + rem;
-    const needed = perCake - rem;
+    if (subtype === 5) {
+      // GHPS Revision Quiz Q6: "How many MORE mangoes needed to make the last cake with none left?"
+      const perCake = U.randInt(12, 24);
+      const fullCakes = U.randInt(14, 28);
+      const rem = U.randInt(2, perCake - 2);
+      const total = perCake * fullCakes + rem;
+      const needed = perCake - rem;
+      return {
+        chapterId: '4a-ch5',
+        type: 'number',
+        unit: 'more mangoes',
+        fingerprint: `4a5-more-${total}-${perCake}`,
+        badge: 'GHPS Quiz 仲差幾多餘數題',
+        prompt: `Each cake requires <strong>${perCake} mangoes</strong>. If a baker has <strong>${total} mangoes</strong> in total, how many <strong>more</strong> mangoes does she need to make the last cake with no mangoes left?`,
+        answer: needed,
+        explainEn: `Step 1: ${total} ÷ ${perCake} = ${fullCakes} ... <strong>${rem}</strong> (leftover mangoes).<br>Step 2: To complete 1 more cake (${perCake} mangoes), she needs ${perCake} − ${rem} = <strong>${needed}</strong> more mangoes!`,
+        explainZh: `步驟 1：${total} ÷ ${perCake} = ${fullCakes} 個蛋糕 ... 剩低 <strong>${rem}</strong> 個芒果。<br>步驟 2：每個蛋糕要 ${perCake} 個，所以仲差 ${perCake} − ${rem} = <strong>${needed}</strong> 個芒果！`,
+        diagnose: (u) => {
+          if (Number(u) === rem) return `${rem} 係「剩低嘅芒果數」，題目問「仲差幾多個 (how many more)」先湊夠 ${perCake} 個：${perCake} − ${rem} = ${needed}！`;
+          return null;
+        }
+      };
+    }
+
+    if (subtype === 6) {
+      // GHPS Revision WS Q38: Two-step division (strawberries -> boxes -> containers)
+      const containers = U.randInt(4, 12);
+      const boxesPerCont = U.randInt(6, 10);
+      const perBox = U.randInt(12, 24);
+      const total = containers * boxesPerCont * perBox;
+      return {
+        chapterId: '4a-ch5',
+        type: 'number',
+        unit: 'containers',
+        fingerprint: `4a5-twostep-${total}-${perBox}-${boxesPerCont}`,
+        badge: 'GHPS WS 連除應用題',
+        prompt: `A farmer packed <strong>${total} strawberries</strong> into boxes of <strong>${perBox}</strong>, and then packed <strong>${boxesPerCont} boxes</strong> into each container. How many containers were packed?`,
+        answer: containers,
+        explainEn: `Step 1: Number of boxes = ${total} ÷ ${perBox} = ${containers * boxesPerCont} boxes.<br>Step 2: Number of containers = ${containers * boxesPerCont} ÷ ${boxesPerCont} = <strong>${containers} containers</strong>.`,
+        explainZh: `要除兩次！<br>步驟 1：裝成幾多盒 = ${total} ÷ ${perBox} = ${containers * boxesPerCont} 盒。<br>步驟 2：裝成幾多箱 = ${containers * boxesPerCont} ÷ ${boxesPerCont} = <strong>${containers} 箱</strong>！`
+      };
+    }
+
+    // Subtype 7: GHPS Revision WS Q39: Remaining erasers put into ONE of the boxes -> how many in THAT box?
+    const boxes = U.randInt(12, 22);
+    const each = U.randInt(8, 16);
+    const rem = U.randInt(2, boxes - 2);
+    const total = boxes * each + rem;
+    const ans = each + rem;
     return {
       chapterId: '4a-ch5',
       type: 'number',
-      unit: 'more mangoes',
-      fingerprint: `4a5-more-${total}-${perCake}`,
-      badge: 'GHPS Quiz 仲差幾多餘數題',
-      prompt: `Each cake requires <strong>${perCake} mangoes</strong>. If a baker has <strong>${total} mangoes</strong> in total, how many <strong>more</strong> mangoes does she need to make the last cake with no mangoes left?`,
-      answer: needed,
-      explainEn: `Step 1: ${total} ÷ ${perCake} = ${fullCakes} ... <strong>${rem}</strong> (leftover mangoes).<br>Step 2: To complete 1 more cake (${perCake} mangoes), she needs ${perCake} − ${rem} = <strong>${needed}</strong> more mangoes!`,
-      explainZh: `步驟 1：${total} ÷ ${perCake} = ${fullCakes} 個蛋糕 ... 剩低 <strong>${rem}</strong> 個芒果。<br>步驟 2：每個蛋糕要 ${perCake} 個，所以仲差 ${perCake} − ${rem} = <strong>${needed}</strong> 個芒果！`,
-      diagnose: (u) => {
-        if (Number(u) === rem) return `${rem} 係「剩低嘅芒果數」，題目問「仲差幾多個 (how many more)」先湊夠 ${perCake} 個：${perCake} − ${rem} = ${needed}！`;
-        return null;
-      }
+      unit: 'erasers',
+      fingerprint: `4a5-addrem-${total}-${boxes}`,
+      badge: 'GHPS WS 餘數放埋入一盒',
+      prompt: `A shop assistant puts <strong>${total} erasers</strong> into <strong>${boxes} boxes</strong> equally. He puts all the <strong>remaining erasers into one of the boxes</strong>. How many erasers are in THAT box?`,
+      answer: ans,
+      explainEn: `Step 1: ${total} ÷ ${boxes} = <strong>${each}</strong> ... <strong>${rem}</strong>.<br>Step 2: Putting the ${rem} remaining erasers into a box that already has ${each} gives ${each} + ${rem} = <strong>${ans} erasers</strong>!`,
+      explainZh: `步驟 1：每盒先分到：${total} ÷ ${boxes} = <strong>${each}</strong> ... 餘 <strong>${rem}</strong>。<br>步驟 2：將剩低嘅 ${rem} 粒放埋入其中一盒：${each} + ${rem} = <strong>${ans} 粒</strong>！`
     };
   };
 
